@@ -33,6 +33,7 @@ import javax.xml.transform.stream.StreamSource;
 import java.io.*;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -162,7 +163,7 @@ public final class PolicyChecker {
 	 * @return true if the extension is a recognised policy extension
 	 */
 	public static boolean isAllowedExtension(final String ext) {
-		return allowedExtensions.contains(ext.toLowerCase());
+		return allowedExtensions.contains(ext.toLowerCase(Locale.ROOT));
 	}
 
 	/**
