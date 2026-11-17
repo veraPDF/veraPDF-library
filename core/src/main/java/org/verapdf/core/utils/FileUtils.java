@@ -23,6 +23,8 @@
  */
 package org.verapdf.core.utils;
 
+import java.util.Locale;
+
 /**
  * @author <a href="mailto:carl@openpreservation.org">Carl Wilson</a>
  *         <a href="https://github.com/carlwilson">carlwilson AT github</a>
@@ -45,7 +47,7 @@ public final class FileUtils {
 	}
 
 	public static boolean hasExtNoCase(final String fileName, final String ext) {
-		return hasExt(fileName.toLowerCase(), ext.toLowerCase());
+		return hasExt(fileName.toLowerCase(Locale.ROOT), ext.toLowerCase(Locale.ROOT));
 	}
 
 	public static boolean hasExt(final String fileName, final String ext) {

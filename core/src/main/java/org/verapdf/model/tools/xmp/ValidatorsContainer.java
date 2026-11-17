@@ -24,6 +24,7 @@ import org.verapdf.xmp.impl.VeraPDFXMPNode;
 import org.verapdf.model.tools.xmp.validators.*;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -163,7 +164,7 @@ public class ValidatorsContainer {
     }
 
     private static String getSimplifiedType(String type) {
-        String res = type.toLowerCase().replaceAll("(open |closed )?(choice |choice$)(of )?", "").trim();
+        String res = type.toLowerCase(Locale.ROOT).replaceAll("(open |closed )?(choice |choice$)(of )?", "").trim();
         if (res.isEmpty()) {
             res = XMPConstants.TEXT;
         } else if (res.endsWith(XMPConstants.LANG_ALT)) {

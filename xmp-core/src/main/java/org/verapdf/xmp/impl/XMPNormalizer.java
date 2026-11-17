@@ -19,6 +19,7 @@ import org.verapdf.xmp.properties.XMPAliasInfo;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -83,7 +84,7 @@ public class XMPNormalizer
 	{
 		if (tree.getName() != null  &&  tree.getName().length() >= Utils.UUID_LENGTH)
 		{
-			String nameStr = tree.getName().toLowerCase();
+			String nameStr = tree.getName().toLowerCase(Locale.ROOT);
 			if (nameStr.startsWith("uuid:"))
 			{
 				nameStr = nameStr.substring(5);

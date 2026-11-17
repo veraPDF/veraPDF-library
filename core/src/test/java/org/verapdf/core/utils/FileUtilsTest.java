@@ -23,6 +23,7 @@ package org.verapdf.core.utils;
 import static org.junit.Assert.*;
 
 import java.io.File;
+import java.util.Locale;
 
 import org.junit.Test;
 
@@ -50,6 +51,18 @@ public class FileUtilsTest {
 		assertFalse(FileUtils.hasExt(name + ext, schemaExt));
 		assertFalse(FileUtils.hasExt(name + ext, '.' + schemaExt));
 	}
+
+	@Test
+	public void testHasExtNoCaseWithTurkishDefaultLocale() {
+		Locale originalLocale = Locale.getDefault();
+		try {
+			Locale.setDefault(new Locale("tr", "TR"));
+			assertTrue(FileUtils.hasExtNoCase("document.tif", "TIF"));
+		} finally {
+			Locale.setDefault(originalLocale);
+		}
+	}
+
 	@Test
 	public void testExtensionless() {
 		final String testName = name;

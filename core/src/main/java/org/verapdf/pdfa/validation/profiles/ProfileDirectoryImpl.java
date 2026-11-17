@@ -33,6 +33,7 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.List;
 import java.util.LinkedList;
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.xml.bind.JAXBException;
@@ -197,7 +198,7 @@ final class ProfileDirectoryImpl implements ProfileDirectory {
                 profilePath.append("-").append("PDF20"); //$NON-NLS-1$
             }
         } else {
-            profilePath.append(flavour.getLevel().getCode().toUpperCase()); //$NON-NLS-1$
+            profilePath.append(flavour.getLevel().getCode().toUpperCase(Locale.ROOT)); //$NON-NLS-1$
         }
         if (PDFFlavours.isFlavour(flavour, PDFAFlavour.PDFUA_2)) {
             profilePath.append("-").append("ISO32005");
