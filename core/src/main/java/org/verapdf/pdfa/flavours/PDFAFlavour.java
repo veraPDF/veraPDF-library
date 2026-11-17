@@ -24,6 +24,7 @@
 package org.verapdf.pdfa.flavours;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -137,7 +138,7 @@ public enum PDFAFlavour {
         } else if (standard == Specification.WCAG_2_2) {
             postfix = PDFAFlavours.PDF_POSTFIX + PDFAFlavours.PDF_1_7_PART;
         }
-        return getPrefix(standard) + standard.getPartNumber() + levelString.toLowerCase() + postfix;
+        return getPrefix(standard) + standard.getPartNumber() + levelString.toLowerCase(Locale.ROOT) + postfix;
     }
 
     private static String getPrefix(final Specification standard) {
@@ -481,7 +482,7 @@ public enum PDFAFlavour {
      *         {@link PDFAFlavour#NO_FLAVOUR} if id does not match a flavour
      */
     public static PDFAFlavour byFlavourId(final String flavourId) {
-        PDFAFlavour flavour = FLAVOUR_LOOKUP.get(flavourId.toLowerCase());
+        PDFAFlavour flavour = FLAVOUR_LOOKUP.get(flavourId.toLowerCase(Locale.ROOT));
         if (flavour == null) {
             flavour = PDFAFlavour.NO_FLAVOUR;
         }
@@ -504,7 +505,7 @@ public enum PDFAFlavour {
      */
     public static PDFAFlavour fromString(String toParse) {
         for (String id : getFlavourIds()) {
-            if (toParse.toLowerCase().contains(id)) {
+            if (toParse.toLowerCase(Locale.ROOT).contains(id)) {
                 return byFlavourId(id);
             }
         }

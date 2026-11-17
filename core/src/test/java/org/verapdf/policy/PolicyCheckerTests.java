@@ -30,6 +30,7 @@ import javax.xml.transform.Source;
 import java.io.*;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.Assert.*;
 
@@ -83,6 +84,17 @@ public class PolicyCheckerTests {
 		}
 		for (String ext : disallowedExtensions) {
 			assertFalse(PolicyChecker.isAllowedExtension(ext));
+		}
+	}
+
+	@Test
+	public void testIsAllowedExtensionWithTurkishDefaultLocale() {
+		Locale originalLocale = Locale.getDefault();
+		try {
+			Locale.setDefault(new Locale("tr", "TR"));
+			assertTrue(PolicyChecker.isAllowedExtension("SCH"));
+		} finally {
+			Locale.setDefault(originalLocale);
 		}
 	}
 

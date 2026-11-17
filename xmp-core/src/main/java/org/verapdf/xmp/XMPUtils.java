@@ -14,6 +14,8 @@ import org.verapdf.xmp.impl.ISO8601Converter;
 import org.verapdf.xmp.impl.XMPUtilsImpl;
 import org.verapdf.xmp.options.PropertyOptions;
 
+import java.util.Locale;
+
 
 /**
  * Utility methods for XMP. I included only those that are different from the
@@ -265,7 +267,7 @@ public class XMPUtils
 		{
 			throw new XMPException("Empty convert-string", XMPError.BADVALUE);
 		}
-		value = value.toLowerCase();
+		value = value.toLowerCase(Locale.ROOT);
 		
 		try
 		{
