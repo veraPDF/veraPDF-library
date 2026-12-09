@@ -43,23 +43,31 @@ class FastFailValidator extends BaseValidator {
      * @param logPassedChecks
      */
     protected FastFailValidator(final ValidationProfile profile, final boolean logPassedChecks) {
-        this(profile, logPassedChecks, 0, false, false, 0);
+        this(Collections.singletonList(profile), logPassedChecks, 0, false, false, 0,
+                DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
     }
 
     /**
      * @param profile
      * @param logPassedChecks
+     * @param maxFailedTests
+     * @param showErrorMessages
+     * @param showProgress
+     * @param maxNumberOfDisplayedFailedChecks
+     * @param maxJobFailuresDisplayed
      */
     protected FastFailValidator(final ValidationProfile profile, final boolean logPassedChecks,
                                 final int maxFailedTests, final boolean showErrorMessages, boolean showProgress,
-                                int maxNumberOfDisplayedFailedChecks) {
-        this(Collections.singletonList(profile), logPassedChecks, maxFailedTests, showErrorMessages, showProgress, maxNumberOfDisplayedFailedChecks);
+                                int maxNumberOfDisplayedFailedChecks, int maxJobFailuresDisplayed) {
+        this(Collections.singletonList(profile), logPassedChecks, maxFailedTests, showErrorMessages, showProgress,
+                maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed);
     }
 
     protected FastFailValidator(final List<ValidationProfile> profiles, final boolean logPassedChecks,
                                 final int maxFailedTests, final boolean showErrorMessages, boolean showProgress,
-                                int maxNumberOfDisplayedFailedChecks) {
-        super(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+                                int maxNumberOfDisplayedFailedChecks, int maxJobFailuresDisplayed) {
+        super(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress,
+                maxJobFailuresDisplayed);
         this.maxFailedTests = maxFailedTests;
     }
 

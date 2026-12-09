@@ -25,6 +25,7 @@ package org.verapdf.pdfa;
 
 import org.verapdf.pdfa.flavours.PDFAFlavour;
 import org.verapdf.pdfa.validation.profiles.ValidationProfile;
+import org.verapdf.pdfa.validation.validators.BaseValidator;
 import org.verapdf.pdfa.validation.validators.ValidatorConfig;
 import org.verapdf.pdfa.validation.validators.ValidatorFactory;
 
@@ -41,41 +42,49 @@ public abstract class AbstractFoundry implements VeraPDFFoundry {
 	@Override
 	public PDFAValidator createValidator(ValidatorConfig config) {
 		if (config.getMaxFails() > 0) {
-			return createFailFastValidator(config.getFlavour(), config.getMaxFails(), config.getMaxNumberOfDisplayedFailedChecks(),
-					config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+			return ValidatorFactory.createValidator(config.getFlavour(), config.isRecordPasses(), config.getMaxFails(),
+					config.getMaxNumberOfDisplayedFailedChecks(), config.showErrorMessages(), config.getShowProgress(),
+					config.getMaxJobFailuresDisplayed());
 		}
-		return createValidator(config.getFlavour(), config.getMaxNumberOfDisplayedFailedChecks(),
-				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+		return ValidatorFactory.createValidator(config.getFlavour(), config.getMaxNumberOfDisplayedFailedChecks(),
+				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress(),
+				config.getMaxJobFailuresDisplayed());
 	}
 
 	@Override
 	public PDFAValidator createValidator(ValidatorConfig config, PDFAFlavour flavour) {
 		if (config.getMaxFails() > 0) {
-			return createFailFastValidator(flavour, config.getMaxFails(), config.getMaxNumberOfDisplayedFailedChecks(),
-					config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+			return ValidatorFactory.createValidator(flavour, config.isRecordPasses(), config.getMaxFails(),
+					config.getMaxNumberOfDisplayedFailedChecks(), config.showErrorMessages(), config.getShowProgress(),
+					config.getMaxJobFailuresDisplayed());
 		}
-		return createValidator(flavour, config.getMaxNumberOfDisplayedFailedChecks(),
-				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+		return ValidatorFactory.createValidator(flavour, config.getMaxNumberOfDisplayedFailedChecks(),
+				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress(),
+				config.getMaxJobFailuresDisplayed());
 	}
 
 	@Override
 	public PDFAValidator createValidator(ValidatorConfig config, List<PDFAFlavour> flavours) {
 		if (config.getMaxFails() > 0) {
-			return createFailFastValidator(flavours, config.getMaxFails(), config.getMaxNumberOfDisplayedFailedChecks(),
-					config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+			return ValidatorFactory.createValidator(flavours, config.isRecordPasses(), config.getMaxFails(),
+					config.getMaxNumberOfDisplayedFailedChecks(), config.showErrorMessages(), config.getShowProgress(),
+					config.getMaxJobFailuresDisplayed());
 		}
-		return createValidator(flavours, config.getMaxNumberOfDisplayedFailedChecks(),
-				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+		return ValidatorFactory.createValidatorByFlavours(flavours, config.getMaxNumberOfDisplayedFailedChecks(),
+				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress(),
+				config.getMaxJobFailuresDisplayed());
 	}
 
 	@Override
 	public PDFAValidator createValidator(ValidatorConfig config, ValidationProfile profile) {
 		if (config.getMaxFails() > 0) {
-			return createFailFastValidator(profile, config.getMaxFails(), config.getMaxNumberOfDisplayedFailedChecks(),
-					config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+			return ValidatorFactory.createValidator(profile, config.isRecordPasses(), config.getMaxFails(),
+					config.getMaxNumberOfDisplayedFailedChecks(), config.showErrorMessages(), config.getShowProgress(),
+					config.getMaxJobFailuresDisplayed());
 		}
-		return createValidator(profile, config.getMaxNumberOfDisplayedFailedChecks(),
-				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress());
+		return ValidatorFactory.createValidator(profile, config.getMaxNumberOfDisplayedFailedChecks(),
+				config.isRecordPasses(), config.showErrorMessages(), config.getShowProgress(),
+				config.getMaxJobFailuresDisplayed());
 	}
 
 	@Override
@@ -97,42 +106,42 @@ public abstract class AbstractFoundry implements VeraPDFFoundry {
 	public PDFAValidator createValidator(PDFAFlavour flavour, int maxNumberOfDisplayedFailedChecks,
 										 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidator(flavour, maxNumberOfDisplayedFailedChecks, logSuccess, showErrorMessages,
-		                                        showProgress);
+		                                        showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override
 	public PDFAValidator createValidator(List<PDFAFlavour> flavours, int maxNumberOfDisplayedFailedChecks,
 										 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidatorByFlavours(flavours, maxNumberOfDisplayedFailedChecks, logSuccess, showErrorMessages,
-				showProgress);
+				showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override
 	public PDFAValidator createValidator(ValidationProfile profile, int maxNumberOfDisplayedFailedChecks,
 										 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidator(profile, maxNumberOfDisplayedFailedChecks, logSuccess, showErrorMessages,
-		                                        showProgress);
+		                                        showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override
 	public PDFAValidator createFailFastValidator(PDFAFlavour flavour, int maxFailures, int maxNumberOfDisplayedFailedChecks,
 												 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidator(flavour, logSuccess, maxFailures, maxNumberOfDisplayedFailedChecks,
-				showErrorMessages, showProgress);
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override
 	public PDFAValidator createFailFastValidator(List<PDFAFlavour> flavours, int maxFailures, int maxNumberOfDisplayedFailedChecks,
 												 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidator(flavours, logSuccess, maxFailures, maxNumberOfDisplayedFailedChecks,
-				showErrorMessages, showProgress);
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override
 	public PDFAValidator createFailFastValidator(ValidationProfile profile, int maxFailures, int maxNumberOfDisplayedFailedChecks,
 												 boolean logSuccess, boolean showErrorMessages, boolean showProgress) {
 		return ValidatorFactory.createValidator(profile,logSuccess, maxFailures, maxNumberOfDisplayedFailedChecks,
-				showErrorMessages, showProgress);
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	@Override

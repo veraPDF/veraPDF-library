@@ -23,6 +23,8 @@
  */
 package org.verapdf.pdfa.validation.validators;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import nl.jqno.equalsverifier.Warning;
 import org.junit.Test;
 
@@ -59,11 +61,13 @@ public class ValidatorConfigTest {
 	public final void testDefaultInstance() {
 		ValidatorConfig defaultInstance = ValidatorFactory.defaultConfig();
 		assertSame(defaultInstance, ValidatorFactory.defaultConfig());
+		assertEquals(BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
+				defaultInstance.getMaxJobFailuresDisplayed());
 	}
 
 	/**
 	 * Test method for
-	 * {@link ValidatorFactory#createConfig(PDFAFlavour, PDFAFlavour, boolean, int, boolean, boolean, Level, int, boolean, String, boolean, boolean)}.
+	 * {@link ValidatorFactory#createConfig(PDFAFlavour, PDFAFlavour, boolean, int, boolean, boolean, Level, int, int, boolean, String, boolean, boolean)}.
 	 */
 	@Test
 	public final void testFromValues() {
@@ -71,9 +75,29 @@ public class ValidatorConfigTest {
 		ValidatorConfig fromVals = ValidatorFactory.createConfig(defaultInstance.getFlavour(),
 				defaultInstance.getDefaultFlavour(), defaultInstance.isRecordPasses(), defaultInstance.getMaxFails(),
 				defaultInstance.isDebug(), false, Level.WARNING, defaultInstance.getMaxNumberOfDisplayedFailedChecks(),
-				defaultInstance.showErrorMessages(), "", false, false);
+				defaultInstance.getMaxJobFailuresDisplayed(), defaultInstance.showErrorMessages(), "", false, false);
 		assertEquals(fromVals, defaultInstance);
 		assertNotSame(fromVals, defaultInstance);
+	}
+
+	@Test
+	public final void testMaxJobFailuresDisplayedBuilderAndXml() throws Exception {
+		ValidatorConfig config = ValidatorConfigBuilder.defaultBuilder().maxJobFailuresDisplayed(-1).build();
+		String xml = ValidatorFactory.configToXml(config);
+		ValidatorConfig parsedConfig = ValidatorFactory.createConfig(
+				new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+
+		assertEquals(-1, parsedConfig.getMaxJobFailuresDisplayed());
+		assertEquals(config, parsedConfig);
+	}
+
+	@Test
+	public final void testLegacyXmlUsesDefaultMaxJobFailuresDisplayed() throws Exception {
+		ValidatorConfig parsedConfig = ValidatorFactory.createConfig(
+				new ByteArrayInputStream("<validatorConfig />".getBytes(StandardCharsets.UTF_8)));
+
+		assertEquals(BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
+				parsedConfig.getMaxJobFailuresDisplayed());
 	}
 
 }
