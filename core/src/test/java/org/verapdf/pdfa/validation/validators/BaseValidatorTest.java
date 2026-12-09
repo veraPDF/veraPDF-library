@@ -22,6 +22,7 @@ package org.verapdf.pdfa.validation.validators;
 
 import org.junit.Test;
 import org.verapdf.model.baselayer.Object;
+import org.verapdf.pdfa.flavours.PDFAFlavour;
 import org.verapdf.pdfa.validation.profiles.Profiles;
 import org.verapdf.pdfa.validation.profiles.Rule;
 import org.verapdf.pdfa.validation.profiles.ValidationProfile;
@@ -41,6 +42,15 @@ public class BaseValidatorTest {
 	@Test
 	public void testUnlimitedMaxJobFailuresDisplayed() {
 		assertRecordedAssertions(-1, 3, 3);
+	}
+
+	@Test
+	public void testFiveArgumentFactoryUsesDefaultMaxJobFailuresDisplayed() {
+		BaseValidator validator = (BaseValidator) ValidatorFactory.createValidator(
+				PDFAFlavour.PDFA_1_B, 100, false, false, false);
+
+		assertEquals(BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
+				validator.maxJobFailuresDisplayed);
 	}
 
 	private void assertRecordedAssertions(int maxJobFailuresDisplayed, int assertionsToProcess, int expectedCount) {

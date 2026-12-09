@@ -76,8 +76,13 @@ public class ValidatorConfigTest {
 				defaultInstance.getDefaultFlavour(), defaultInstance.isRecordPasses(), defaultInstance.getMaxFails(),
 				defaultInstance.isDebug(), false, Level.WARNING, defaultInstance.getMaxNumberOfDisplayedFailedChecks(),
 				defaultInstance.getMaxJobFailuresDisplayed(), defaultInstance.showErrorMessages(), "", false, false);
+		ValidatorConfig fromLegacyValues = ValidatorFactory.createConfig(defaultInstance.getFlavour(),
+				defaultInstance.getDefaultFlavour(), defaultInstance.isRecordPasses(), defaultInstance.getMaxFails(),
+				defaultInstance.isDebug(), false, Level.WARNING, defaultInstance.getMaxNumberOfDisplayedFailedChecks(),
+				defaultInstance.showErrorMessages(), "", false, false);
 		assertEquals(fromVals, defaultInstance);
 		assertNotSame(fromVals, defaultInstance);
+		assertEquals(defaultInstance, fromLegacyValues);
 	}
 
 	@Test
