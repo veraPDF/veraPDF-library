@@ -28,6 +28,7 @@ import org.verapdf.pdfa.validation.profiles.ValidationProfile;
 public class ValidatorBuilder {
 	private ValidationProfile profile = null;
 	private int maxNumberOfDisplayedFailedChecks = BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS;
+	private int maxJobFailuresDisplayed = BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES;
 	private boolean logPassedChecks = false;
 	private boolean showErrorMessages = true;
 	private boolean showProgress = false;
@@ -36,6 +37,7 @@ public class ValidatorBuilder {
 	public ValidatorBuilder config(ValidatorConfig config) {
 		return maxFails(config.getMaxFails()).logPassedChecks(config.isRecordPasses())
 				.maxNumberOfDisplayedFailedChecks(config.getMaxNumberOfDisplayedFailedChecks())
+				.maxJobFailuresDisplayed(config.getMaxJobFailuresDisplayed())
 				.showErrorMessages(config.showErrorMessages()).showProgress(config.getShowProgress());
 	}
 
@@ -57,6 +59,11 @@ public class ValidatorBuilder {
 
 	public ValidatorBuilder maxNumberOfDisplayedFailedChecks(int maxNumberOfDisplayedFailedChecks) {
 		this.maxNumberOfDisplayedFailedChecks = maxNumberOfDisplayedFailedChecks;
+		return this;
+	}
+
+	public ValidatorBuilder maxJobFailuresDisplayed(int maxJobFailuresDisplayed) {
+		this.maxJobFailuresDisplayed = maxJobFailuresDisplayed;
 		return this;
 	}
 
@@ -87,8 +94,9 @@ public class ValidatorBuilder {
 	public PDFAValidator build() {
 		if (maxFails > 0) {
 			return new FastFailValidator(profile, logPassedChecks, maxFails, showErrorMessages, showProgress,
-					maxNumberOfDisplayedFailedChecks);
+					maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed);
 		}
-		return new BaseValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return new BaseValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 }

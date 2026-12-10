@@ -79,6 +79,14 @@ public interface ValidatorConfig {
 
 	public int getMaxNumberOfDisplayedFailedChecks();
 
+	/**
+	 * The maximum number of validation assertions stored for each validated
+	 * flavour. A value of {@code -1} allows an unlimited number.
+	 *
+	 * @return the maximum number of stored validation assertions
+	 */
+	public int getMaxJobFailuresDisplayed();
+
 	public String getPassword();
 
 	public boolean getShowProgress();
