@@ -29,6 +29,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.EnumSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -145,7 +149,7 @@ public final class ConfigManagerImpl implements ConfigManager {
 	}
 
 	/**
-	 * @see ConfigManager#createProcessorConfig(EnumSet< TaskType >)
+	 * @see ConfigManager#createProcessorConfig(EnumSet<TaskType>)
 	 */
 	@Override
 	public ProcessorConfig createProcessorConfig(EnumSet<TaskType> tasks) {
@@ -226,42 +230,60 @@ public final class ConfigManagerImpl implements ConfigManager {
 
 	private void initialise() {
 		try {
-			if ((!this.validatorFile.exists() && this.validatorFile.createNewFile())
-					|| this.validatorFile.length() == 0) {
-				try (OutputStream fos = new FileOutputStream(this.validatorFile, false)) {
-					ValidatorFactory.configToXml(ValidatorFactory.defaultConfig(), fos);
-				}
-			}
-			if ((!this.featuresFile.exists() && this.featuresFile.createNewFile()) || this.featuresFile.length() == 0) {
-				try (OutputStream fos = new FileOutputStream(this.featuresFile, false)) {
-					FeatureFactory.configToXml(FeatureFactory.defaultConfig(), fos);
-				}
-			}
-			if ((!this.fixerFile.exists() && this.fixerFile.createNewFile()) || this.fixerFile.length() == 0) {
-				try (OutputStream fos = new FileOutputStream(this.fixerFile, false)) {
-					FixerFactory.configToXml(FixerFactory.defaultConfig(), fos);
-				}
-			}
-			if ((!this.appFile.exists() && this.appFile.createNewFile()) || this.appFile.length() == 0) {
-				try (OutputStream fos = new FileOutputStream(this.appFile, false)) {
-					VeraAppConfigImpl.toXml(VeraAppConfigImpl.defaultInstance(), fos, Boolean.TRUE);
-				}
-			}
-			if ((!this.pluginsFile.exists() && this.pluginsFile.createNewFile()) || this.pluginsFile.length() == 0) {
-				try (OutputStream fos = new FileOutputStream(this.pluginsFile, false)) {
-					PluginsCollectionConfig.configToXml(PluginsCollectionConfig.defaultConfig(), fos);
-				}
-			}
+			initialiseConfigFile(this.validatorFile,
+					output -> ValidatorFactory.configToXml(ValidatorFactory.defaultConfig(), output));
+			initialiseConfigFile(this.featuresFile,
+					output -> FeatureFactory.configToXml(FeatureFactory.defaultConfig(), output));
+			initialiseConfigFile(this.fixerFile,
+					output -> FixerFactory.configToXml(FixerFactory.defaultConfig(), output));
+			initialiseConfigFile(this.appFile,
+					output -> VeraAppConfigImpl.toXml(VeraAppConfigImpl.defaultInstance(), output, Boolean.TRUE));
+			initialiseConfigFile(this.pluginsFile,
+					output -> PluginsCollectionConfig.configToXml(PluginsCollectionConfig.defaultConfig(), output));
 		} catch (IOException | JAXBException excep) {
 			LOGGER.log(Level.WARNING, "One or several of config files are missing or damaged");
 			throw new IllegalStateException("Couldn't setup config", excep);
 		}
 	}
 
-	private File getConfigFile(final String name) {
-		File config = new File(this.root, name);
+	private static void initialiseConfigFile(final File configFile, final ConfigWriter configWriter)
+			throws IOException, JAXBException {
+		if (configFile.length() != 0) {
+			return;
+		}
+		Path configPath = configFile.toPath();
+		Path temporaryPath = Files.createTempFile(configPath.toAbsolutePath().getParent(), configFile.getName(), ".tmp");
 		try {
-			if (config.isDirectory() || !config.exists() && !config.createNewFile()) {
+			try (OutputStream output = Files.newOutputStream(temporaryPath)) {
+				configWriter.write(output);
+			}
+			if (configFile.length() == 0) {
+				try {
+					Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
+							StandardCopyOption.REPLACE_EXISTING);
+				} catch (AtomicMoveNotSupportedException excep) {
+					Files.move(temporaryPath, configPath, StandardCopyOption.REPLACE_EXISTING);
+				}
+			}
+		} finally {
+			Files.deleteIfExists(temporaryPath);
+		}
+	}
+
+	private interface ConfigWriter {
+		void write(OutputStream output) throws JAXBException;
+	}
+
+	private File getConfigFile(final String name) {
+		return getConfigFile(new File(this.root, name));
+	}
+
+	static File getConfigFile(final File config) {
+		try {
+			if (!config.exists()) {
+				config.createNewFile();
+			}
+			if (!config.isFile()) {
 				throw new IllegalArgumentException(config.getAbsolutePath() + " must be a creatable or readable file");
 			}
 		} catch (IOException excep) {
