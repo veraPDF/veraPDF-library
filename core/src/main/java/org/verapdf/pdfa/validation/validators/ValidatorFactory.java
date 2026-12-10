@@ -85,21 +85,39 @@ public final class ValidatorFactory {
 	public static PDFAValidator createValidator(final PDFAFlavour flavour, final int maxNumberOfDisplayedFailedChecks,
 												final boolean logPassedChecks, final boolean showErrorMessages,
 												boolean showProgress) {
+		return createValidator(flavour, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final PDFAFlavour flavour, final int maxNumberOfDisplayedFailedChecks,
+												final boolean logPassedChecks, final boolean showErrorMessages,
+												boolean showProgress, final int maxJobFailuresDisplayed) {
 		if (flavour == null) {
 			throw new IllegalArgumentException("Parameter (PDFAFlavour flavour) cannot be null.");
 		}
 		return createValidator(Profiles.getVeraProfileDirectory().getValidationProfileByFlavour(flavour),
-			maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+				maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress,
+				maxJobFailuresDisplayed);
 	}
 
-	public static PDFAValidator createValidatorByFlavours(final List<PDFAFlavour> flavours, final int maxNumberOfDisplayedFailedChecks,
+	public static PDFAValidator createValidatorByFlavours(final List<PDFAFlavour> flavours,
+												final int maxNumberOfDisplayedFailedChecks,
 												final boolean logPassedChecks, final boolean showErrorMessages,
 												boolean showProgress) {
+		return createValidatorByFlavours(flavours, maxNumberOfDisplayedFailedChecks, logPassedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidatorByFlavours(final List<PDFAFlavour> flavours,
+												final int maxNumberOfDisplayedFailedChecks,
+												final boolean logPassedChecks, final boolean showErrorMessages,
+												boolean showProgress, final int maxJobFailuresDisplayed) {
 		if (flavours == null) {
 			throw new IllegalArgumentException("Parameter (List<PDFAFlavour> flavour) cannot be null.");
 		}
 		return createValidatorByProfiles(Profiles.getVeraProfileDirectory().getValidationProfilesByFlavours(flavours),
-				maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+				maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress,
+				maxJobFailuresDisplayed);
 	}
 
 	/**
@@ -135,19 +153,37 @@ public final class ValidatorFactory {
 	public static PDFAValidator createValidator(final PDFAFlavour flavour, final boolean logPassedChecks,
 												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
 												final boolean showErrorMessages, boolean showProgress) {
+		return createValidator(flavour, logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final PDFAFlavour flavour, final boolean logPassedChecks,
+												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
+												final boolean showErrorMessages, boolean showProgress,
+												final int maxJobFailuresDisplayed) {
 		if (flavour == null)
 			throw new IllegalArgumentException("Parameter (PDFAFlavour flavour) cannot be null.");
 		return createValidator(Profiles.getVeraProfileDirectory().getValidationProfileByFlavour(flavour),
-				logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks, showErrorMessages, showProgress);
+				logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks, showErrorMessages, showProgress,
+				maxJobFailuresDisplayed);
 	}
 
 	public static PDFAValidator createValidator(final List<PDFAFlavour> flavours, final boolean logPassedChecks,
 												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
 												final boolean showErrorMessages, boolean showProgress) {
+		return createValidator(flavours, logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final List<PDFAFlavour> flavours, final boolean logPassedChecks,
+												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
+												final boolean showErrorMessages, boolean showProgress,
+												final int maxJobFailuresDisplayed) {
 		if (flavours == null)
 			throw new IllegalArgumentException("Parameter (List<PDFAFlavour> flavours) cannot be null.");
 		return createValidatorByProfiles(Profiles.getVeraProfileDirectory().getValidationProfilesByFlavours(flavours),
-				logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks, showErrorMessages, showProgress);
+				logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks, showErrorMessages, showProgress,
+				maxJobFailuresDisplayed);
 	}
 
 	/**
@@ -185,32 +221,59 @@ public final class ValidatorFactory {
 		return new BaseValidator(profile, logPassedChecks);
 	}
 
-	public static PDFAValidator createValidator(final ValidationProfile profile, final int maxNumberOfDisplayedFailedChecks,
+	public static PDFAValidator createValidator(final ValidationProfile profile,
+												final int maxNumberOfDisplayedFailedChecks,
 												final boolean logPassedChecks, final boolean showErrorMessages,
 												boolean showProgress) {
+		return createValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final ValidationProfile profile,
+												final int maxNumberOfDisplayedFailedChecks,
+												final boolean logPassedChecks, final boolean showErrorMessages,
+												boolean showProgress, final int maxJobFailuresDisplayed) {
 		if (profile == null) {
 			throw new IllegalArgumentException("Parameter (ValidationProfile profile) cannot be null.");
 		}
-		return new BaseValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return new BaseValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
-	public static PDFAValidator createValidator(final List<ValidationProfile> profiles, final int maxNumberOfDisplayedFailedChecks,
+	public static PDFAValidator createValidator(final List<ValidationProfile> profiles,
+												final int maxNumberOfDisplayedFailedChecks,
 												final boolean logPassedChecks, final boolean showErrorMessages,
 												boolean showProgress) {
+		return createValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final List<ValidationProfile> profiles,
+												final int maxNumberOfDisplayedFailedChecks,
+												final boolean logPassedChecks, final boolean showErrorMessages,
+												boolean showProgress, final int maxJobFailuresDisplayed) {
 		if (profiles == null) {
 			throw new IllegalArgumentException("Parameter (List<ValidationProfile> profiles) cannot be null.");
 		}
-		return new BaseValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return new BaseValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
 
-	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles, final int maxNumberOfDisplayedFailedChecks,
+	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles,
+												final int maxNumberOfDisplayedFailedChecks,
 												final boolean logPassedChecks, final boolean showErrorMessages,
 												boolean showProgress) {
-		if (profiles == null) {
-			throw new IllegalArgumentException("Parameter (List<ValidationProfile> profiles) cannot be null.");
-		}
-		return new BaseValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return createValidatorByProfiles(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles,
+												final int maxNumberOfDisplayedFailedChecks,
+												final boolean logPassedChecks, final boolean showErrorMessages,
+												boolean showProgress, final int maxJobFailuresDisplayed) {
+		return createValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
 	/**
@@ -231,7 +294,8 @@ public final class ValidatorFactory {
 	 */
 	public static PDFAValidator createValidator(final ValidationProfile profile, final int maxFailures, final boolean showProgress) {
 		return createValidator(profile, false, maxFailures,
-				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, showProgress);
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, showProgress,
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	/**
@@ -253,7 +317,8 @@ public final class ValidatorFactory {
 	 */
 	public static PDFAValidator createValidator(final PDFAFlavour flavour, final int maxFailures, final boolean showProgress) {
 		return createValidator(flavour, false, maxFailures,
-				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, showProgress);
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, showProgress,
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	/**
@@ -279,33 +344,54 @@ public final class ValidatorFactory {
 	public static PDFAValidator createValidator(final ValidationProfile profile, final boolean logPassedChecks,
 												final int maxFailures) {
 		return createValidator(profile, logPassedChecks, maxFailures,
-				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, false);
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, false,
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	public static PDFAValidator createValidator(final ValidationProfile profile, final boolean logPassedChecks,
 												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
 												boolean showErrorMessages, boolean showProgress) {
+		return createValidator(profile, logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidator(final ValidationProfile profile, final boolean logPassedChecks,
+												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
+												boolean showErrorMessages, boolean showProgress,
+												final int maxJobFailuresDisplayed) {
 		if (profile == null) {
 			throw new IllegalArgumentException("Parameter (ValidationProfile profile) cannot be null.");
 		}
 		if (maxFailures > 0) {
 			return new FastFailValidator(profile, logPassedChecks, maxFailures, showErrorMessages, showProgress,
-					maxNumberOfDisplayedFailedChecks);
+					maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed);
 		}
-		return createValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return createValidator(profile, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
-	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles, final boolean logPassedChecks,
-												final int maxFailures, final int maxNumberOfDisplayedFailedChecks,
+	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles,
+												final boolean logPassedChecks, final int maxFailures,
+												final int maxNumberOfDisplayedFailedChecks,
 												boolean showErrorMessages, boolean showProgress) {
+		return createValidatorByProfiles(profiles, logPassedChecks, maxFailures, maxNumberOfDisplayedFailedChecks,
+				showErrorMessages, showProgress, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
+	}
+
+	public static PDFAValidator createValidatorByProfiles(final List<ValidationProfile> profiles,
+												final boolean logPassedChecks, final int maxFailures,
+												final int maxNumberOfDisplayedFailedChecks,
+												boolean showErrorMessages, boolean showProgress,
+												final int maxJobFailuresDisplayed) {
 		if (profiles == null) {
 			throw new IllegalArgumentException("Parameter (List<ValidationProfile> profiles) cannot be null.");
 		}
 		if (maxFailures > 0) {
 			return new FastFailValidator(profiles, logPassedChecks, maxFailures, showErrorMessages, showProgress,
-					maxNumberOfDisplayedFailedChecks);
+					maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed);
 		}
-		return createValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+		return createValidator(profiles, maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
 	/**
@@ -342,14 +428,50 @@ public final class ValidatorFactory {
 	}
 
 	public static ValidatorConfig createConfig(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour,
-											   final boolean recordPasses, final int maxFails, final boolean debug,
-											   final boolean isLogsEnabled, final Level loggingLevel,
-											   final int maxNumberOfDisplayedFailedChecks, final boolean showErrorMessages,
-											   final String password, final boolean showProgress, final boolean nonPDFExtension,
-											   final EnumSet<ExtensionObjectType> enabledExtensions) {
+												   final boolean recordPasses, final int maxFails, final boolean debug,
+												   final boolean isLogsEnabled, final Level loggingLevel,
+												   final int maxNumberOfDisplayedFailedChecks, final boolean showErrorMessages,
+												   final String password, final boolean showProgress, final boolean nonPDFExtension,
+												   final EnumSet<ExtensionObjectType> enabledExtensions) {
+		return createConfig(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel,
+				maxNumberOfDisplayedFailedChecks, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
+				showErrorMessages, password, showProgress, nonPDFExtension, enabledExtensions);
+	}
+
+	public static ValidatorConfig createConfig(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour,
+												   final boolean recordPasses, final int maxFails, final boolean debug,
+												   final boolean isLogsEnabled, final Level loggingLevel,
+												   final int maxNumberOfDisplayedFailedChecks,
+												   final boolean showErrorMessages, final String password,
+												   final boolean showProgress, final boolean nonPDFExtension) {
+		return createConfig(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel,
+				maxNumberOfDisplayedFailedChecks, BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
+				showErrorMessages, password, showProgress, nonPDFExtension, EnumSet.noneOf(ExtensionObjectType.class));
+	}
+
+	public static ValidatorConfig createConfig(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour,
+												   final boolean recordPasses, final int maxFails, final boolean debug,
+												   final boolean isLogsEnabled, final Level loggingLevel,
+												   final int maxNumberOfDisplayedFailedChecks,
+												   final int maxJobFailuresDisplayed,
+												   final boolean showErrorMessages, final String password,
+												   final boolean showProgress, final boolean nonPDFExtension) {
+		return createConfig(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel,
+				maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed, showErrorMessages, password, showProgress,
+				nonPDFExtension, EnumSet.noneOf(ExtensionObjectType.class));
+	}
+
+	public static ValidatorConfig createConfig(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour,
+												   final boolean recordPasses, final int maxFails, final boolean debug,
+												   final boolean isLogsEnabled, final Level loggingLevel,
+												   final int maxNumberOfDisplayedFailedChecks,
+												   final int maxJobFailuresDisplayed,
+												   final boolean showErrorMessages, final String password,
+												   final boolean showProgress, final boolean nonPDFExtension,
+												   final EnumSet<ExtensionObjectType> enabledExtensions) {
 		return ValidatorConfigImpl.fromValues(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled,
-				loggingLevel, maxNumberOfDisplayedFailedChecks, showErrorMessages, password, showProgress, nonPDFExtension,
-				enabledExtensions);
+				loggingLevel, maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed, showErrorMessages, password,
+				showProgress, nonPDFExtension, enabledExtensions);
 	}
 
 	/**

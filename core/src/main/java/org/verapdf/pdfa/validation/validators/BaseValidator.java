@@ -53,7 +53,7 @@ import java.util.logging.Logger;
 public class BaseValidator implements PDFAValidator {
 	private static final Logger LOGGER = Logger.getLogger(BaseValidator.class.getCanonicalName());
 	public static final int DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS = 100;
-	private static final int MAX_CHECKS_NUMBER = 10_000;
+	public static final int DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES = 10_000;
 	private static final URI componentId = URI.create("http://pdfa.verapdf.org/validators#default");
 	private static final String componentName = "veraPDF Validator";
 	private static final ComponentDetails componentDetails = Components.libraryDetails(componentId, componentName);
@@ -65,6 +65,7 @@ public class BaseValidator implements PDFAValidator {
 	protected volatile boolean abortProcessing = false;
 	protected final boolean logPassedChecks;
 	protected final int maxNumberOfDisplayedFailedChecks;
+	protected final int maxJobFailuresDisplayed;
 	private boolean showErrorMessages = false;
 	protected final ValidationProgress validationProgress;
 	protected volatile JobEndStatus jobEndStatus = JobEndStatus.NORMAL;
@@ -78,23 +79,29 @@ public class BaseValidator implements PDFAValidator {
 	}
 
 	protected BaseValidator(final List<ValidationProfile> profiles) {
-		this(profiles, DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, false, false);
+		this(profiles, DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, false, false, false,
+				DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	protected BaseValidator(final ValidationProfile profile, final boolean logPassedChecks) {
-		this(profile, DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, logPassedChecks, false, false);
+		this(profile, DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, logPassedChecks, false, false,
+				DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES);
 	}
 
 	protected BaseValidator(final ValidationProfile profile, final int maxNumberOfDisplayedFailedChecks,
-							final boolean logPassedChecks, final boolean showErrorMessages, boolean showProgress) {
-		this(Collections.singletonList(profile), maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages, showProgress);
+							final boolean logPassedChecks, final boolean showErrorMessages, boolean showProgress,
+							final int maxJobFailuresDisplayed) {
+		this(Collections.singletonList(profile), maxNumberOfDisplayedFailedChecks, logPassedChecks, showErrorMessages,
+				showProgress, maxJobFailuresDisplayed);
 	}
 
 	protected BaseValidator(final List<ValidationProfile> profiles, final int maxNumberOfDisplayedFailedChecks,
-							final boolean logPassedChecks, final boolean showErrorMessages, boolean showProgress) {
+							final boolean logPassedChecks, final boolean showErrorMessages, boolean showProgress,
+							final int maxJobFailuresDisplayed) {
 		super();
 		createCompatibleValidators(profiles);
 		this.maxNumberOfDisplayedFailedChecks = maxNumberOfDisplayedFailedChecks;
+		this.maxJobFailuresDisplayed = maxJobFailuresDisplayed;
 		this.logPassedChecks = logPassedChecks;
 		this.showErrorMessages = showErrorMessages;
 		this.validationProgress = new ValidationProgress(showProgress);
@@ -395,7 +402,7 @@ public class BaseValidator implements PDFAValidator {
 				int failedChecksNumberOfRule = flavourValidator.getFailedChecks().getOrDefault(rule.getRuleId(), 0);
 				flavourValidator.getFailedChecks().put(rule.getRuleId(), ++failedChecksNumberOfRule);
 				if ((failedChecksNumberOfRule <= maxNumberOfDisplayedFailedChecks || maxNumberOfDisplayedFailedChecks == -1) &&
-						(flavourValidator.results.size() <= MAX_CHECKS_NUMBER || failedChecksNumberOfRule <= 1)) {
+						hasRemainingAssertionCapacity(flavourValidator)) {
 					Location location = ValidationResults.locationFromValues(this.rootType, locationContext);
 					List<ErrorArgument> errorArguments = showErrorMessages ?
 							JavaScriptEvaluator.getErrorArgumentsResult(obj, rule.getError().getArguments(),
@@ -405,13 +412,18 @@ public class BaseValidator implements PDFAValidator {
 							Status.FAILED, rule.getDescription(), location, obj.getContext(), errorMessage, errorArguments);
 					flavourValidator.results.add(assertion);
 				}
-			} else if (this.logPassedChecks && flavourValidator.results.size() <= MAX_CHECKS_NUMBER) {
+			} else if (this.logPassedChecks && hasRemainingAssertionCapacity(flavourValidator)) {
 				Location location = ValidationResults.locationFromValues(this.rootType, locationContext);
 				TestAssertion assertion = ValidationResults.assertionFromValues(flavourValidator.testCounter, rule.getRuleId(),
 						Status.PASSED, rule.getDescription(), location, obj.getContext(), null, Collections.emptyList());
 				flavourValidator.results.add(assertion);
 			}
 		}
+	}
+
+	private boolean hasRemainingAssertionCapacity(FlavourValidator flavourValidator) {
+		return this.maxJobFailuresDisplayed == -1
+				|| flavourValidator.results.size() < this.maxJobFailuresDisplayed;
 	}
 
 	private String createErrorMessage(String errorMessage, List<ErrorArgument> arguments) {
