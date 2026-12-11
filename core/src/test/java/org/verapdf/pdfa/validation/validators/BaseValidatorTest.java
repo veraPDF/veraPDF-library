@@ -47,7 +47,7 @@ public class BaseValidatorTest {
 	@Test
 	public void testFiveArgumentFactoryUsesDefaultMaxJobFailuresDisplayed() {
 		BaseValidator validator = (BaseValidator) ValidatorFactory.createValidator(
-				PDFAFlavour.PDFA_1_B, 100, false, false, false);
+				PDFAFlavour.ARLINGTON1_4, 100, false, false, false);
 
 		assertEquals(BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES,
 				validator.maxJobFailuresDisplayed);
