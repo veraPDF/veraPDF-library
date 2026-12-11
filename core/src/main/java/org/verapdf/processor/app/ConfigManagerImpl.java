@@ -273,16 +273,36 @@ public final class ConfigManagerImpl implements ConfigManager {
 				configWriter.write(output);
 			}
 			if (configFile.length() == 0) {
-				preserveFilePermissions(configPath, temporaryPath);
-				try {
-					Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
-							StandardCopyOption.REPLACE_EXISTING);
-				} catch (AtomicMoveNotSupportedException excep) {
-					Files.move(temporaryPath, configPath, StandardCopyOption.REPLACE_EXISTING);
+				if (hasPosixPermissionsWithoutAclView(configPath)) {
+					copyContentsInPlace(temporaryPath, configPath);
+				} else {
+					preserveFilePermissions(configPath, temporaryPath);
+					try {
+						Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
+								StandardCopyOption.REPLACE_EXISTING);
+					} catch (AtomicMoveNotSupportedException excep) {
+						Files.move(temporaryPath, configPath, StandardCopyOption.REPLACE_EXISTING);
+					}
 				}
 			}
 		} finally {
 			Files.deleteIfExists(temporaryPath);
+		}
+	}
+
+	private static boolean hasPosixPermissionsWithoutAclView(final Path configPath) {
+		return Files.getFileAttributeView(configPath, PosixFileAttributeView.class) != null
+				&& Files.getFileAttributeView(configPath, AclFileAttributeView.class) == null;
+	}
+
+	private static void copyContentsInPlace(final Path sourcePath, final Path targetPath) throws IOException {
+		try (InputStream input = Files.newInputStream(sourcePath);
+				OutputStream output = Files.newOutputStream(targetPath)) {
+			byte[] buffer = new byte[8192];
+			int bytesRead;
+			while ((bytesRead = input.read(buffer)) != -1) {
+				output.write(buffer, 0, bytesRead);
+			}
 		}
 	}
 
