@@ -23,6 +23,7 @@
  */
 package org.verapdf.processor.app;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -256,6 +257,16 @@ public final class ConfigManagerImpl implements ConfigManager {
 			return;
 		}
 		Path configPath = configFile.toPath();
+		if (hasPosixPermissionsWithoutAclView(configPath)) {
+			ByteArrayOutputStream serializedConfig = new ByteArrayOutputStream();
+			configWriter.write(serializedConfig);
+			if (configFile.length() == 0) {
+				try (OutputStream output = Files.newOutputStream(configPath)) {
+					serializedConfig.writeTo(output);
+				}
+			}
+			return;
+		}
 		Path temporaryPath;
 		try {
 			temporaryPath = Files.createTempFile(configPath.toAbsolutePath().getParent(), configFile.getName(), ".tmp");
@@ -273,16 +284,12 @@ public final class ConfigManagerImpl implements ConfigManager {
 				configWriter.write(output);
 			}
 			if (configFile.length() == 0) {
-				if (hasPosixPermissionsWithoutAclView(configPath)) {
-					copyContentsInPlace(temporaryPath, configPath);
-				} else {
-					preserveFilePermissions(configPath, temporaryPath);
-					try {
-						Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
-								StandardCopyOption.REPLACE_EXISTING);
-					} catch (AtomicMoveNotSupportedException excep) {
-						Files.move(temporaryPath, configPath, StandardCopyOption.REPLACE_EXISTING);
-					}
+				preserveFilePermissions(configPath, temporaryPath);
+				try {
+					Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
+							StandardCopyOption.REPLACE_EXISTING);
+				} catch (AtomicMoveNotSupportedException excep) {
+					Files.move(temporaryPath, configPath, StandardCopyOption.REPLACE_EXISTING);
 				}
 			}
 		} finally {
@@ -293,17 +300,6 @@ public final class ConfigManagerImpl implements ConfigManager {
 	private static boolean hasPosixPermissionsWithoutAclView(final Path configPath) {
 		return Files.getFileAttributeView(configPath, PosixFileAttributeView.class) != null
 				&& Files.getFileAttributeView(configPath, AclFileAttributeView.class) == null;
-	}
-
-	private static void copyContentsInPlace(final Path sourcePath, final Path targetPath) throws IOException {
-		try (InputStream input = Files.newInputStream(sourcePath);
-				OutputStream output = Files.newOutputStream(targetPath)) {
-			byte[] buffer = new byte[8192];
-			int bytesRead;
-			while ((bytesRead = input.read(buffer)) != -1) {
-				output.write(buffer, 0, bytesRead);
-			}
-		}
 	}
 
 	private static void preserveFilePermissions(final Path configPath, final Path temporaryPath) throws IOException {
