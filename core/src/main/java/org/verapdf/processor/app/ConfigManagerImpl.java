@@ -33,7 +33,11 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.AclFileAttributeView;
+import java.nio.file.attribute.PosixFileAttributeView;
+import java.nio.file.attribute.PosixFilePermission;
 import java.util.EnumSet;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.xml.bind.JAXBException;
@@ -252,12 +256,24 @@ public final class ConfigManagerImpl implements ConfigManager {
 			return;
 		}
 		Path configPath = configFile.toPath();
-		Path temporaryPath = Files.createTempFile(configPath.toAbsolutePath().getParent(), configFile.getName(), ".tmp");
+		Path temporaryPath;
+		try {
+			temporaryPath = Files.createTempFile(configPath.toAbsolutePath().getParent(), configFile.getName(), ".tmp");
+		} catch (IOException stagingException) {
+			try (OutputStream output = Files.newOutputStream(configPath)) {
+				configWriter.write(output);
+			} catch (IOException | JAXBException fallbackException) {
+				fallbackException.addSuppressed(stagingException);
+				throw fallbackException;
+			}
+			return;
+		}
 		try {
 			try (OutputStream output = Files.newOutputStream(temporaryPath)) {
 				configWriter.write(output);
 			}
 			if (configFile.length() == 0) {
+				preserveFilePermissions(configPath, temporaryPath);
 				try {
 					Files.move(temporaryPath, configPath, StandardCopyOption.ATOMIC_MOVE,
 							StandardCopyOption.REPLACE_EXISTING);
@@ -267,6 +283,21 @@ public final class ConfigManagerImpl implements ConfigManager {
 			}
 		} finally {
 			Files.deleteIfExists(temporaryPath);
+		}
+	}
+
+	private static void preserveFilePermissions(final Path configPath, final Path temporaryPath) throws IOException {
+		PosixFileAttributeView posixView = Files.getFileAttributeView(configPath, PosixFileAttributeView.class);
+		if (posixView != null) {
+			Set<PosixFilePermission> permissions = posixView.readAttributes().permissions();
+			Files.setPosixFilePermissions(temporaryPath, permissions);
+		}
+		AclFileAttributeView aclView = Files.getFileAttributeView(configPath, AclFileAttributeView.class);
+		if (aclView != null) {
+			AclFileAttributeView temporaryAclView = Files.getFileAttributeView(temporaryPath, AclFileAttributeView.class);
+			if (temporaryAclView != null) {
+				temporaryAclView.setAcl(aclView.getAcl());
+			}
 		}
 	}
 
@@ -286,9 +317,9 @@ public final class ConfigManagerImpl implements ConfigManager {
 			if (!config.isFile()) {
 				throw new IllegalArgumentException(config.getAbsolutePath() + " must be a creatable or readable file");
 			}
+			return config.toPath().toRealPath().toFile();
 		} catch (IOException excep) {
 			throw new IllegalArgumentException("IOException when creating: " + config.getAbsolutePath(), excep);
 		}
-		return config;
 	}
 }
