@@ -63,6 +63,8 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 	@XmlAttribute
 	private int maxNumberOfDisplayedFailedChecks;
 	@XmlAttribute
+	private int maxJobFailuresDisplayed;
+	@XmlAttribute
 	private boolean showProgress;
 	private final boolean nonPDFExtension;
 	@XmlElementWrapper(name="enabledExtensions")
@@ -77,13 +79,15 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 	private ValidatorConfigImpl(final PDFAFlavour flavour, final boolean recordPasses, final int maxFails, boolean debug,
 								boolean isLogsEnabled, Level loggingLevel, String password, final boolean showProgress) {
 		this(flavour, PDFAFlavour.ARLINGTON1_4, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel,
-		     BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS, true, password,
+		     BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS,
+		     BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES, true, password,
 		     showProgress, false, EnumSet.noneOf(ExtensionObjectType.class));
 	}
 
 	private ValidatorConfigImpl(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour, final boolean recordPasses,
 	                            final int maxFails, final boolean debug, final boolean isLogsEnabled,
 								final Level loggingLevel, final int maxNumberOfDisplayedFailedChecks,
+								final int maxJobFailuresDisplayed,
 								final boolean showErrorMessages, final String password, final boolean showProgress,
 								final boolean nonPDFExtension, final EnumSet<ExtensionObjectType> enabledExtensions) {
 		this.flavour = flavour;
@@ -94,6 +98,7 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 		this.isLogsEnabled = isLogsEnabled;
 		this.loggingLevel = loggingLevel.toString();
 		this.maxNumberOfDisplayedFailedChecks = maxNumberOfDisplayedFailedChecks;
+		this.maxJobFailuresDisplayed = maxJobFailuresDisplayed;
 		this.showErrorMessages = showErrorMessages;
 		this.password = password;
 		this.showProgress = showProgress;
@@ -168,6 +173,11 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 	}
 
 	@Override
+	public int getMaxJobFailuresDisplayed() {
+		return maxJobFailuresDisplayed;
+	}
+
+	@Override
 	public String getPassword() {
 		return password;
 	}
@@ -205,6 +215,7 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 		result = prime * result + ((this.password == null) ? 0 : this.password.hashCode());
 		result = prime * result + ((this.enabledExtensions == null) ? 0 : this.enabledExtensions.hashCode());
 		result = prime * result + this.maxNumberOfDisplayedFailedChecks;
+		result = prime * result + this.maxJobFailuresDisplayed;
 		result = prime * result + (this.showProgress ? 1231 : 1237);
 		result = prime * result + (this.nonPDFExtension ? 1231 : 1237);
 		return result;
@@ -238,6 +249,9 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 			return false;
 		}
 		if (this.maxNumberOfDisplayedFailedChecks != other.maxNumberOfDisplayedFailedChecks) {
+			return false;
+		}
+		if (this.maxJobFailuresDisplayed != other.maxJobFailuresDisplayed) {
 			return false;
 		}
 		if (this.debug != other.debug) {
@@ -280,17 +294,21 @@ final class ValidatorConfigImpl implements ValidatorConfig {
 	static ValidatorConfig fromValues(final PDFAFlavour flavour, final boolean recordPasses, final int maxFails,
 	                                  final boolean debug, final boolean isLogsEnabled, final Level loggingLevel,
 	                                  final String password, boolean showProgress) {
-		return new ValidatorConfigImpl(flavour, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel, password,
-		                               showProgress);
+		return fromValues(flavour, PDFAFlavour.PDFA_1_B, recordPasses, maxFails, debug, isLogsEnabled, loggingLevel,
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS,
+				BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES, true, password, showProgress, false,
+				EnumSet.noneOf(ExtensionObjectType.class));
 	}
 
 	static ValidatorConfig fromValues(final PDFAFlavour flavour, final PDFAFlavour defaultFlavour, final boolean recordPasses,
 	                                  final int maxFails, final boolean debug, final boolean isLogsEnabled,
-									  final Level loggingLevel, final int maxNumberOfDisplayedFailedChecks,
-									  final boolean showErrorMessages, final String password, final boolean showProgress,
-									  final boolean nonPDFExtension, final EnumSet<ExtensionObjectType> enabledExtensions) {
+								  final Level loggingLevel, final int maxNumberOfDisplayedFailedChecks,
+								  final int maxJobFailuresDisplayed, final boolean showErrorMessages,
+								  final String password, final boolean showProgress,
+								  final boolean nonPDFExtension, final EnumSet<ExtensionObjectType> enabledExtensions) {
 		return new ValidatorConfigImpl(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled,
-				loggingLevel, maxNumberOfDisplayedFailedChecks, showErrorMessages, password, showProgress, nonPDFExtension, enabledExtensions);
+				loggingLevel, maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed, showErrorMessages, password,
+				showProgress, nonPDFExtension, enabledExtensions);
 	}
 
 	static class Adapter extends XmlAdapter<ValidatorConfigImpl, ValidatorConfig> {

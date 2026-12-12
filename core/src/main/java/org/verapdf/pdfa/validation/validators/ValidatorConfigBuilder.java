@@ -37,6 +37,7 @@ public class ValidatorConfigBuilder {
 	private boolean isLogsEnabled = false;
 	private Level loggingLevel = Level.WARNING;
 	private int maxNumberOfDisplayedFailedChecks = BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_FAILED_CHECKS;
+	private int maxJobFailuresDisplayed = BaseValidator.DEFAULT_MAX_NUMBER_OF_DISPLAYED_JOB_FAILURES;
 	private String password = "";
 	private boolean showProgress = false;
 	private boolean nonPDFExtension = false;
@@ -92,6 +93,11 @@ public class ValidatorConfigBuilder {
 		return this;
 	}
 
+	public ValidatorConfigBuilder maxJobFailuresDisplayed(int maxJobFailuresDisplayed) {
+		this.maxJobFailuresDisplayed = maxJobFailuresDisplayed;
+		return this;
+	}
+
 	public ValidatorConfigBuilder showProgress(boolean showProgress) {
 		this.showProgress = showProgress;
 		return this;
@@ -113,7 +119,7 @@ public class ValidatorConfigBuilder {
 
 	public ValidatorConfig build() {
 		return ValidatorConfigImpl.fromValues(flavour, defaultFlavour, recordPasses, maxFails, debug, isLogsEnabled,
-				loggingLevel, maxNumberOfDisplayedFailedChecks, showErrorMessages, password, showProgress, nonPDFExtension,
-				enabledExtensions);
+				loggingLevel, maxNumberOfDisplayedFailedChecks, maxJobFailuresDisplayed, showErrorMessages, password,
+				showProgress, nonPDFExtension, enabledExtensions);
 	}
 }
