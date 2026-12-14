@@ -402,7 +402,7 @@ public class BaseValidator implements PDFAValidator {
 				int failedChecksNumberOfRule = flavourValidator.getFailedChecks().getOrDefault(rule.getRuleId(), 0);
 				flavourValidator.getFailedChecks().put(rule.getRuleId(), ++failedChecksNumberOfRule);
 				if ((failedChecksNumberOfRule <= maxNumberOfDisplayedFailedChecks || maxNumberOfDisplayedFailedChecks == -1) &&
-						hasRemainingAssertionCapacity(flavourValidator)) {
+						(hasRemainingAssertionCapacity(flavourValidator) || failedChecksNumberOfRule <= 1)) {
 					Location location = ValidationResults.locationFromValues(this.rootType, locationContext);
 					List<ErrorArgument> errorArguments = showErrorMessages ?
 							JavaScriptEvaluator.getErrorArgumentsResult(obj, rule.getError().getArguments(),
