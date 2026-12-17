@@ -666,12 +666,13 @@
         <rule object="JPEG2000">
             <id specification="ISO_19005_2" clause="6.2.8.3" testNumber="5"/>
             <description>The bit-depth of the JPEG2000 data shall have a value in the range 1 to 38. All colour channels in the JPEG2000 data shall have the same bit-depth</description>
-            <test>bpccBoxPresent == false &amp;&amp; (bitDepth &gt;= 1 &amp;&amp; bitDepth &lt;= 38)</test>
+            <test>colorChannelBitDepthsEqual == true &amp;&amp; minComponentBitDepth != null &amp;&amp; minComponentBitDepth &gt;= 1 &amp;&amp; maxComponentBitDepth != null &amp;&amp; maxComponentBitDepth &lt;= 38</test>
             <error>
-                <message>JPEG2000 image has different bit-depth parameters in 'bpcc' box, or bit depth is out of range ('bpcc' box present = %1, bit depth = %2)</message>
+                <message>JPEG2000 image has unequal colour channel bit depths or a component bit depth outside the range 1 to 38 (colour depths equal = %1, minimum component bit depth = %2, maximum component bit depth = %3)</message>
                 <arguments>
-                    <argument>bpccBoxPresent</argument>
-                    <argument>bitDepth</argument>
+                    <argument>colorChannelBitDepthsEqual</argument>
+                    <argument>minComponentBitDepth</argument>
+                    <argument>maxComponentBitDepth</argument>
                 </arguments>
             </error>
             <references/>
