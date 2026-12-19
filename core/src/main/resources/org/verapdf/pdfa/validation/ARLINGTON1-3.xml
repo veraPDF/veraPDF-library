@@ -5068,10 +5068,10 @@
 		</rule>
 		<rule object="AAnnotMovie">
 			<id specification="PDF_1_3" clause="AnnotMovie-T" testNumber="8"/>
-			<description>Entry T in AnnotMovie shall have type String</description>
-			<test>containsT == false || THasTypeString == true</test>
+			<description>Entry T in AnnotMovie shall have type StringText</description>
+			<test>containsT == false || THasTypeStringText == true</test>
 			<error>
-				<message>Entry T in AnnotMovie has type %1 instead of type String</message>
+				<message>Entry T in AnnotMovie has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>TType</argument>
 				</arguments>
@@ -8312,24 +8312,24 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DA, DV, F, FT, Ff, H, M, MK, P, Parent, Q, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, P, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnCheckbox contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox" testNumber="22"/>
-			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries AF, BM, CA, DS, Lang, NM, OC, Opt, PMD, RV, ca in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'RV' || elem == 'ca').length == 0</test>
+			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries AF, BM, CA, Lang, NM, OC, Opt, PMD, ca in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'ca').length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnCheckbox contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'RV' || elem == 'ca').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'ca').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -8447,28 +8447,6 @@
 				<arguments>
 					<argument>ContentsType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnCheckbox shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnCheckbox has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnCheckbox is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnCheckbox is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -8655,30 +8633,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnCheckbox shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnCheckbox has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnCheckbox shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnCheckbox has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnCheckbox-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnCheckbox shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -8820,24 +8774,24 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnPush">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnPush shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DA, DV, F, FT, Ff, H, M, MK, P, Parent, Q, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnPush shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, P, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnPush contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnPush">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush" testNumber="22"/>
-			<description>AnnotWidgetFieldBtnPush shall not contain entries AF, BM, CA, DS, Lang, NM, OC, PMD, RV, ca in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'ca').length == 0</test>
+			<description>AnnotWidgetFieldBtnPush shall not contain entries AF, BM, CA, Lang, NM, OC, PMD, ca in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'ca').length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnPush contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'ca').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'ca').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -8955,28 +8909,6 @@
 				<arguments>
 					<argument>ContentsType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnPush shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnPush has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnPush is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnPush is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -9163,30 +9095,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnPush shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnPush has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnPush shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnPush has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnPush-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnPush shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -9328,24 +9236,24 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnRadio">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnRadio shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DA, DV, F, FT, Ff, H, M, MK, P, Parent, Q, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnRadio shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, P, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnRadio contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnRadio">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio" testNumber="22"/>
-			<description>AnnotWidgetFieldBtnRadio shall not contain entries AF, BM, CA, DS, Lang, NM, OC, Opt, PMD, RV, ca in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'RV' || elem == 'ca').length == 0</test>
+			<description>AnnotWidgetFieldBtnRadio shall not contain entries AF, BM, CA, Lang, NM, OC, Opt, PMD, ca in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'ca').length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnRadio contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'RV' || elem == 'ca').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'Opt' || elem == 'PMD' || elem == 'ca').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -9463,28 +9371,6 @@
 				<arguments>
 					<argument>ContentsType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnRadio shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnRadio has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnRadio is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnRadio is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -9671,30 +9557,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnRadio shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnRadio has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnRadio shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnRadio has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldBtnRadio-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnRadio shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -9836,24 +9698,24 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldChoice">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice" testNumber="1"/>
-			<description>AnnotWidgetFieldChoice shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DA, DV, F, FT, Ff, H, M, MK, Opt, P, Parent, Q, Rect, StructParent, Subtype, T, TI, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldChoice shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, Opt, P, Parent, Rect, StructParent, Subtype, T, TI, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldChoice contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldChoice">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice" testNumber="22"/>
-			<description>AnnotWidgetFieldChoice shall not contain entries AF, BM, CA, DS, I, Lang, NM, OC, PMD, RV, ca in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'I' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'ca').length == 0</test>
+			<description>AnnotWidgetFieldChoice shall not contain entries AF, BM, CA, I, Lang, NM, OC, PMD, ca in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'I' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'ca').length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldChoice contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'I' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'ca').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'I' || elem == 'Lang' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'ca').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -9971,28 +9833,6 @@
 				<arguments>
 					<argument>ContentsType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldChoice shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldChoice has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldChoice is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldChoice is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -10191,30 +10031,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldChoice shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldChoice has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldChoice shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldChoice has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldChoice-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldChoice shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -10378,24 +10194,24 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldSig">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldSig" testNumber="1"/>
-			<description>AnnotWidgetFieldSig shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DA, DV, F, FT, Ff, H, M, MK, P, Parent, Q, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldSig shall not contain entries except A, AA, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, P, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldSig">
 			<id specification="PDF_1_3" clause="AnnotWidgetFieldSig" testNumber="22"/>
-			<description>AnnotWidgetFieldSig shall not contain entries AF, BM, CA, DS, Lang, Lock, NM, OC, PMD, RV, SV, ca in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'Lock' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'SV' || elem == 'ca').length == 0</test>
+			<description>AnnotWidgetFieldSig shall not contain entries AF, BM, CA, Lang, Lock, NM, OC, PMD, SV, ca in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'Lock' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'SV' || elem == 'ca').length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'DS' || elem == 'Lang' || elem == 'Lock' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'RV' || elem == 'SV' || elem == 'ca').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'AF' || elem == 'BM' || elem == 'CA' || elem == 'Lang' || elem == 'Lock' || elem == 'NM' || elem == 'OC' || elem == 'PMD' || elem == 'SV' || elem == 'ca').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -10512,18 +10328,6 @@
 				<message>Entry Contents in AnnotWidgetFieldSig has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldSig-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldSig shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldSig has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -10706,30 +10510,6 @@
 				<message>Entry Parent in AnnotWidgetFieldSig has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>ParentType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldSig-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldSig shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldSig has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="PDF_1_3" clause="AnnotWidgetFieldSig-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldSig shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldSig has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -18117,23 +17897,23 @@
 		<rule object="AEncryptionPublicKey">
 			<id specification="PDF_1_3" clause="EncryptionPublicKey" testNumber="1"/>
 			<description>EncryptionPublicKey shall not contain entries except Filter, P, Recipients, SubFilter, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>EncryptionPublicKey contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AEncryptionPublicKey">
 			<id specification="PDF_1_3" clause="EncryptionPublicKey" testNumber="22"/>
-			<description>EncryptionPublicKey shall not contain entries CF, EFF, EncryptMetadata, KDFSalt, Length, StmF, StrF in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'EncryptMetadata' || elem == 'KDFSalt' || elem == 'Length' || elem == 'StmF' || elem == 'StrF').length == 0</test>
+			<description>EncryptionPublicKey shall not contain entries CF, EFF, KDFSalt, Length, StmF, StrF in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'KDFSalt' || elem == 'Length' || elem == 'StmF' || elem == 'StrF').length == 0</test>
 			<error>
 				<message>EncryptionPublicKey contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'EncryptMetadata' || elem == 'KDFSalt' || elem == 'Length' || elem == 'StmF' || elem == 'StrF').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'KDFSalt' || elem == 'Length' || elem == 'StmF' || elem == 'StrF').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -18777,25 +18557,23 @@
 		</rule>
 		<rule object="AFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="FieldBtnCheckbox" testNumber="1"/>
-			<description>FieldBtnCheckbox shall not contain entries except AA, DA, DV, FT, Ff, Kids, Parent, Q, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnCheckbox shall not contain entries except AA, DV, FT, Ff, Kids, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnCheckbox contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="FieldBtnCheckbox" testNumber="22"/>
-			<description>FieldBtnCheckbox shall not contain entries DS, Opt, RV in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Opt' || elem == 'RV').length == 0</test>
+			<description>FieldBtnCheckbox shall not contain entry Opt in PDF 1.3. This entry appears in later pdf versions</description>
+			<test>containsOpt == false</test>
 			<error>
-				<message>FieldBtnCheckbox contains entry(ies) %1</message>
-				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Opt' || elem == 'RV').toString()</argument>
-				</arguments>
+				<message>FieldBtnCheckbox contains entry Opt</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -18808,28 +18586,6 @@
 				<arguments>
 					<argument>AAType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="FieldBtnCheckbox-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnCheckbox shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnCheckbox has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="FieldBtnCheckbox-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnCheckbox is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnCheckbox is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -18936,30 +18692,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="FieldBtnCheckbox-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnCheckbox shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnCheckbox has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="PDF_1_3" clause="FieldBtnCheckbox-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnCheckbox shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnCheckbox has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
 			<id specification="PDF_1_3" clause="FieldBtnCheckbox-T" testNumber="8"/>
 			<description>Entry T in FieldBtnCheckbox shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -19009,24 +18741,12 @@
 		</rule>
 		<rule object="AFieldBtnPush">
 			<id specification="PDF_1_3" clause="FieldBtnPush" testNumber="1"/>
-			<description>FieldBtnPush shall not contain entries except AA, DA, DV, FT, Ff, Kids, Parent, Q, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnPush shall not contain entries except AA, DV, FT, Ff, Kids, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnPush contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="PDF_1_3" clause="FieldBtnPush" testNumber="22"/>
-			<description>FieldBtnPush shall not contain entries DS, RV in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'RV').length == 0</test>
-			<error>
-				<message>FieldBtnPush contains entry(ies) %1</message>
-				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'RV').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -19040,28 +18760,6 @@
 				<arguments>
 					<argument>AAType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="PDF_1_3" clause="FieldBtnPush-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnPush shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnPush has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="PDF_1_3" clause="FieldBtnPush-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnPush is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnPush is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -19168,30 +18866,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnPush">
-			<id specification="PDF_1_3" clause="FieldBtnPush-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnPush shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnPush has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="PDF_1_3" clause="FieldBtnPush-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnPush shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnPush has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
 			<id specification="PDF_1_3" clause="FieldBtnPush-T" testNumber="8"/>
 			<description>Entry T in FieldBtnPush shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -19241,25 +18915,23 @@
 		</rule>
 		<rule object="AFieldBtnRadio">
 			<id specification="PDF_1_3" clause="FieldBtnRadio" testNumber="1"/>
-			<description>FieldBtnRadio shall not contain entries except AA, DA, DV, FT, Ff, Kids, Parent, Q, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnRadio shall not contain entries except AA, DV, FT, Ff, Kids, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnRadio contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AFieldBtnRadio">
 			<id specification="PDF_1_3" clause="FieldBtnRadio" testNumber="22"/>
-			<description>FieldBtnRadio shall not contain entries DS, Opt, RV in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Opt' || elem == 'RV').length == 0</test>
+			<description>FieldBtnRadio shall not contain entry Opt in PDF 1.3. This entry appears in later pdf versions</description>
+			<test>containsOpt == false</test>
 			<error>
-				<message>FieldBtnRadio contains entry(ies) %1</message>
-				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Opt' || elem == 'RV').toString()</argument>
-				</arguments>
+				<message>FieldBtnRadio contains entry Opt</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -19272,28 +18944,6 @@
 				<arguments>
 					<argument>AAType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="PDF_1_3" clause="FieldBtnRadio-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnRadio shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnRadio has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="PDF_1_3" clause="FieldBtnRadio-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnRadio is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnRadio is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -19400,30 +19050,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnRadio">
-			<id specification="PDF_1_3" clause="FieldBtnRadio-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnRadio shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnRadio has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="PDF_1_3" clause="FieldBtnRadio-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnRadio shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnRadio has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
 			<id specification="PDF_1_3" clause="FieldBtnRadio-T" testNumber="8"/>
 			<description>Entry T in FieldBtnRadio shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -19473,25 +19099,23 @@
 		</rule>
 		<rule object="AFieldChoice">
 			<id specification="PDF_1_3" clause="FieldChoice" testNumber="1"/>
-			<description>FieldChoice shall not contain entries except AA, DA, DV, FT, Ff, Kids, Opt, Parent, Q, T, TI, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldChoice shall not contain entries except AA, DV, FT, Ff, Kids, Opt, Parent, T, TI, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldChoice contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AFieldChoice">
 			<id specification="PDF_1_3" clause="FieldChoice" testNumber="22"/>
-			<description>FieldChoice shall not contain entries DS, I, RV in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'I' || elem == 'RV').length == 0</test>
+			<description>FieldChoice shall not contain entry I in PDF 1.3. This entry appears in later pdf versions</description>
+			<test>containsI == false</test>
 			<error>
-				<message>FieldChoice contains entry(ies) %1</message>
-				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'I' || elem == 'RV').toString()</argument>
-				</arguments>
+				<message>FieldChoice contains entry I</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -19504,28 +19128,6 @@
 				<arguments>
 					<argument>AAType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="PDF_1_3" clause="FieldChoice-DA" testNumber="8"/>
-			<description>Entry DA in FieldChoice shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldChoice has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="PDF_1_3" clause="FieldChoice-DA" testNumber="7"/>
-			<description>Entry DA in FieldChoice is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldChoice is missing</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -19644,30 +19246,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldChoice">
-			<id specification="PDF_1_3" clause="FieldChoice-Q" testNumber="8"/>
-			<description>Entry Q in FieldChoice shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldChoice has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="PDF_1_3" clause="FieldChoice-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldChoice shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldChoice has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
 			<id specification="PDF_1_3" clause="FieldChoice-T" testNumber="8"/>
 			<description>Entry T in FieldChoice shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -19739,24 +19317,24 @@
 		</rule>
 		<rule object="AFieldSig">
 			<id specification="PDF_1_3" clause="FieldSig" testNumber="1"/>
-			<description>FieldSig shall not contain entries except AA, DA, DV, FT, Ff, Kids, Parent, Q, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldSig shall not contain entries except AA, DV, FT, Ff, Kids, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AFieldSig">
 			<id specification="PDF_1_3" clause="FieldSig" testNumber="22"/>
-			<description>FieldSig shall not contain entries DS, Lock, RV, SV in PDF 1.3. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Lock' || elem == 'RV' || elem == 'SV').length == 0</test>
+			<description>FieldSig shall not contain entries Lock, SV in PDF 1.3. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'Lock' || elem == 'SV').length == 0</test>
 			<error>
 				<message>FieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'DS' || elem == 'Lock' || elem == 'RV' || elem == 'SV').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'Lock' || elem == 'SV').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -19769,18 +19347,6 @@
 				<message>Entry AA in FieldSig has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="PDF_1_3" clause="FieldSig-DA" testNumber="8"/>
-			<description>Entry DA in FieldSig shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldSig has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -19883,30 +19449,6 @@
 				<message>Entry Parent in FieldSig has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>ParentType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="PDF_1_3" clause="FieldSig-Q" testNumber="8"/>
-			<description>Entry Q in FieldSig shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldSig has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="PDF_1_3" clause="FieldSig-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldSig shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldSig has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -41115,10 +40657,10 @@
 		</rule>
 		<rule object="AWebCaptureImageSet">
 			<id specification="PDF_1_3" clause="WebCaptureImageSet-CT" testNumber="8"/>
-			<description>Entry CT in WebCaptureImageSet shall have type String</description>
-			<test>containsCT == false || CTHasTypeString == true</test>
+			<description>Entry CT in WebCaptureImageSet shall have type StringAscii</description>
+			<test>containsCT == false || CTHasTypeStringAscii == true</test>
 			<error>
-				<message>Entry CT in WebCaptureImageSet has type %1 instead of type String</message>
+				<message>Entry CT in WebCaptureImageSet has type %1 instead of type StringAscii</message>
 				<arguments>
 					<argument>CTType</argument>
 				</arguments>
@@ -41127,10 +40669,10 @@
 		</rule>
 		<rule object="AWebCaptureImageSet">
 			<id specification="PDF_1_3" clause="WebCaptureImageSet-ID" testNumber="8"/>
-			<description>Entry ID in WebCaptureImageSet shall have type String</description>
-			<test>containsID == false || entryIDHasTypeString == true</test>
+			<description>Entry ID in WebCaptureImageSet shall have type StringByte</description>
+			<test>containsID == false || entryIDHasTypeStringByte == true</test>
 			<error>
-				<message>Entry ID in WebCaptureImageSet has type %1 instead of type String</message>
+				<message>Entry ID in WebCaptureImageSet has type %1 instead of type StringByte</message>
 				<arguments>
 					<argument>entryIDType</argument>
 				</arguments>

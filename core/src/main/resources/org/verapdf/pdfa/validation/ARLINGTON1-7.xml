@@ -3274,10 +3274,10 @@
 		</rule>
 		<rule object="A3DNode">
 			<id specification="ISO_32000_1_7" clause="3DNode-N" testNumber="8"/>
-			<description>Entry N in 3DNode shall have type String</description>
-			<test>containsN == false || NHasTypeString == true</test>
+			<description>Entry N in 3DNode shall have type StringText</description>
+			<test>containsN == false || NHasTypeStringText == true</test>
 			<error>
-				<message>Entry N in 3DNode has type %1 instead of type String</message>
+				<message>Entry N in 3DNode has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>NType</argument>
 				</arguments>
@@ -3618,10 +3618,10 @@
 		</rule>
 		<rule object="A3DStream">
 			<id specification="ISO_32000_1_7" clause="3DStream-DV" testNumber="8"/>
-			<description>Entry DV in 3DStream shall have one of types: Dictionary, Integer, Name, String</description>
-			<test>containsDV == false || DVHasTypeDictionary == true || DVHasTypeInteger == true || DVHasTypeName == true || DVHasTypeString == true</test>
+			<description>Entry DV in 3DStream shall have one of types: Dictionary, Integer, Name, StringText</description>
+			<test>containsDV == false || DVHasTypeDictionary == true || DVHasTypeInteger == true || DVHasTypeName == true || DVHasTypeStringText == true</test>
 			<error>
-				<message>Entry DV in 3DStream has type %1 instead of one of types: Dictionary, Integer, Name, String</message>
+				<message>Entry DV in 3DStream has type %1 instead of one of types: Dictionary, Integer, Name, StringText</message>
 				<arguments>
 					<argument>DVType</argument>
 				</arguments>
@@ -8695,24 +8695,12 @@
 		</rule>
 		<rule object="AAddActionCatalog">
 			<id specification="ISO_32000_1_7" clause="AddActionCatalog" testNumber="1"/>
-			<description>AddActionCatalog shall not contain entries except DC, DP, DS, WP, WS and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'DC' &amp;&amp; elem != 'DP' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'WP' &amp;&amp; elem != 'WS' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AddActionCatalog shall not contain entries except DP, DS, WC, WP, WS and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'DP' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'WC' &amp;&amp; elem != 'WP' &amp;&amp; elem != 'WS' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AddActionCatalog contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'DC' &amp;&amp; elem != 'DP' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'WP' &amp;&amp; elem != 'WS' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAddActionCatalog">
-			<id specification="ISO_32000_1_7" clause="AddActionCatalog-DC" testNumber="8"/>
-			<description>Entry DC in AddActionCatalog shall have type Dictionary</description>
-			<test>containsDC == false || DCHasTypeDictionary == true</test>
-			<error>
-				<message>Entry DC in AddActionCatalog has type %1 instead of type Dictionary</message>
-				<arguments>
-					<argument>DCType</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'DP' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'WC' &amp;&amp; elem != 'WP' &amp;&amp; elem != 'WS' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -8737,6 +8725,18 @@
 				<message>Entry DS in AddActionCatalog has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>DSType</argument>
+				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AAddActionCatalog">
+			<id specification="ISO_32000_1_7" clause="AddActionCatalog-WC" testNumber="8"/>
+			<description>Entry WC in AddActionCatalog shall have type Dictionary</description>
+			<test>containsWC == false || WCHasTypeDictionary == true</test>
+			<error>
+				<message>Entry WC in AddActionCatalog has type %1 instead of type Dictionary</message>
+				<arguments>
+					<argument>WCType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -9775,10 +9775,10 @@
 		</rule>
 		<rule object="AAnnot3D">
 			<id specification="ISO_32000_1_7" clause="Annot3D-3DV" testNumber="8"/>
-			<description>Entry 3DV in Annot3D shall have one of types: Dictionary, Integer, Name, String</description>
-			<test>contains3DV == false || entry3DVHasTypeDictionary == true || entry3DVHasTypeInteger == true || entry3DVHasTypeName == true || entry3DVHasTypeString == true</test>
+			<description>Entry 3DV in Annot3D shall have one of types: Dictionary, Integer, Name, StringText</description>
+			<test>contains3DV == false || entry3DVHasTypeDictionary == true || entry3DVHasTypeInteger == true || entry3DVHasTypeName == true || entry3DVHasTypeStringText == true</test>
 			<error>
-				<message>Entry 3DV in Annot3D has type %1 instead of one of types: Dictionary, Integer, Name, String</message>
+				<message>Entry 3DV in Annot3D has type %1 instead of one of types: Dictionary, Integer, Name, StringText</message>
 				<arguments>
 					<argument>entry3DVType</argument>
 				</arguments>
@@ -14699,10 +14699,10 @@
 		</rule>
 		<rule object="AAnnotMovie">
 			<id specification="ISO_32000_1_7" clause="AnnotMovie-T" testNumber="8"/>
-			<description>Entry T in AnnotMovie shall have type String</description>
-			<test>containsT == false || THasTypeString == true</test>
+			<description>Entry T in AnnotMovie shall have type StringText</description>
+			<test>containsT == false || THasTypeStringText == true</test>
 			<error>
-				<message>Entry T in AnnotMovie has type %1 instead of type String</message>
+				<message>Entry T in AnnotMovie has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>TType</argument>
 				</arguments>
@@ -24005,12 +24005,12 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnCheckbox">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DA, DS, DV, F, FT, Ff, H, M, MK, NM, OC, Opt, P, PMD, Parent, Q, RV, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnCheckbox shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, NM, OC, Opt, P, PMD, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnCheckbox contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -24161,40 +24161,6 @@
 				<message>Entry Contents in AnnotWidgetFieldBtnCheckbox has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnCheckbox shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnCheckbox has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnCheckbox is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnCheckbox is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-DS" testNumber="8"/>
-			<description>Entry DS in AnnotWidgetFieldBtnCheckbox shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in AnnotWidgetFieldBtnCheckbox has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -24450,52 +24416,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnCheckbox shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnCheckbox has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnCheckbox shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnCheckbox has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-RV" testNumber="8"/>
-			<description>Entry RV in AnnotWidgetFieldBtnCheckbox shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in AnnotWidgetFieldBtnCheckbox has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in AnnotWidgetFieldBtnCheckbox shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in AnnotWidgetFieldBtnCheckbox is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnCheckbox">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnCheckbox-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnCheckbox shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -24637,12 +24557,12 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnPush">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnPush shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DA, DS, DV, F, FT, Ff, H, M, MK, NM, OC, P, PMD, Parent, Q, RV, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnPush shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, NM, OC, P, PMD, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnPush contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -24793,40 +24713,6 @@
 				<message>Entry Contents in AnnotWidgetFieldBtnPush has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnPush shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnPush has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnPush is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnPush is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-DS" testNumber="8"/>
-			<description>Entry DS in AnnotWidgetFieldBtnPush shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in AnnotWidgetFieldBtnPush has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -25070,52 +24956,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnPush shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnPush has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnPush shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnPush has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-RV" testNumber="8"/>
-			<description>Entry RV in AnnotWidgetFieldBtnPush shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in AnnotWidgetFieldBtnPush has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in AnnotWidgetFieldBtnPush shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in AnnotWidgetFieldBtnPush is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnPush">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnPush-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnPush shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -25257,12 +25097,12 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnRadio">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio" testNumber="1"/>
-			<description>AnnotWidgetFieldBtnRadio shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DA, DS, DV, F, FT, Ff, H, M, MK, NM, OC, Opt, P, PMD, Parent, Q, RV, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldBtnRadio shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, M, MK, NM, OC, Opt, P, PMD, Parent, Rect, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldBtnRadio contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -25413,40 +25253,6 @@
 				<message>Entry Contents in AnnotWidgetFieldBtnRadio has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldBtnRadio shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnRadio has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldBtnRadio is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldBtnRadio is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-DS" testNumber="8"/>
-			<description>Entry DS in AnnotWidgetFieldBtnRadio shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in AnnotWidgetFieldBtnRadio has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -25702,52 +25508,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldBtnRadio shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldBtnRadio has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldBtnRadio shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldBtnRadio has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-RV" testNumber="8"/>
-			<description>Entry RV in AnnotWidgetFieldBtnRadio shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in AnnotWidgetFieldBtnRadio has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in AnnotWidgetFieldBtnRadio shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in AnnotWidgetFieldBtnRadio is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldBtnRadio">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldBtnRadio-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldBtnRadio shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -25889,12 +25649,12 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldChoice">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice" testNumber="1"/>
-			<description>AnnotWidgetFieldChoice shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DA, DS, DV, F, FT, Ff, H, I, M, MK, NM, OC, Opt, P, PMD, Parent, Q, RV, Rect, StructParent, Subtype, T, TI, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldChoice shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, I, M, MK, NM, OC, Opt, P, PMD, Parent, Rect, StructParent, Subtype, T, TI, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldChoice contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -26045,40 +25805,6 @@
 				<message>Entry Contents in AnnotWidgetFieldChoice has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldChoice shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldChoice has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-DA" testNumber="7"/>
-			<description>Entry DA in AnnotWidgetFieldChoice is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldChoice is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-DS" testNumber="8"/>
-			<description>Entry DS in AnnotWidgetFieldChoice shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in AnnotWidgetFieldChoice has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -26356,52 +26082,6 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldChoice shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldChoice has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldChoice shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldChoice has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-RV" testNumber="8"/>
-			<description>Entry RV in AnnotWidgetFieldChoice shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in AnnotWidgetFieldChoice has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in AnnotWidgetFieldChoice shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in AnnotWidgetFieldChoice is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldChoice">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldChoice-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotWidgetFieldChoice shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
@@ -26565,12 +26245,12 @@
 		</rule>
 		<rule object="AAnnotWidgetFieldSig">
 			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig" testNumber="1"/>
-			<description>AnnotWidgetFieldSig shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DA, DS, DV, F, FT, Ff, H, Lock, M, MK, NM, OC, P, PMD, Parent, Q, RV, Rect, SV, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>AnnotWidgetFieldSig shall not contain entries except A, AA, AF, AP, AS, BS, Border, C, Contents, DV, F, FT, Ff, H, Lock, M, MK, NM, OC, P, PMD, Parent, Rect, SV, StructParent, Subtype, T, TM, TU, Type, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>AnnotWidgetFieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'A' &amp;&amp; elem != 'AA' &amp;&amp; elem != 'AF' &amp;&amp; elem != 'AP' &amp;&amp; elem != 'AS' &amp;&amp; elem != 'BM' &amp;&amp; elem != 'BS' &amp;&amp; elem != 'Border' &amp;&amp; elem != 'C' &amp;&amp; elem != 'CA' &amp;&amp; elem != 'Contents' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'F' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'H' &amp;&amp; elem != 'Lang' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'M' &amp;&amp; elem != 'MK' &amp;&amp; elem != 'NM' &amp;&amp; elem != 'OC' &amp;&amp; elem != 'P' &amp;&amp; elem != 'PMD' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Rect' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'StructParent' &amp;&amp; elem != 'Subtype' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'Type' &amp;&amp; elem != 'V' &amp;&amp; elem != 'ca' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -26721,30 +26401,6 @@
 				<message>Entry Contents in AnnotWidgetFieldSig has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-DA" testNumber="8"/>
-			<description>Entry DA in AnnotWidgetFieldSig shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in AnnotWidgetFieldSig has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-DS" testNumber="8"/>
-			<description>Entry DS in AnnotWidgetFieldSig shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in AnnotWidgetFieldSig has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -27016,52 +26672,6 @@
 				<arguments>
 					<argument>ParentType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-Q" testNumber="8"/>
-			<description>Entry Q in AnnotWidgetFieldSig shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in AnnotWidgetFieldSig has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in AnnotWidgetFieldSig shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in AnnotWidgetFieldSig has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-RV" testNumber="8"/>
-			<description>Entry RV in AnnotWidgetFieldSig shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in AnnotWidgetFieldSig has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AAnnotWidgetFieldSig">
-			<id specification="ISO_32000_1_7" clause="AnnotWidgetFieldSig-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in AnnotWidgetFieldSig shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in AnnotWidgetFieldSig is direct</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -46117,12 +45727,12 @@
 		</rule>
 		<rule object="AEncryptionPublicKey">
 			<id specification="ISO_32000_1_7" clause="EncryptionPublicKey" testNumber="1"/>
-			<description>EncryptionPublicKey shall not contain entries except CF, EFF, EncryptMetadata, Filter, Length, P, Recipients, StmF, StrF, SubFilter, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>EncryptionPublicKey shall not contain entries except CF, EFF, Filter, Length, P, Recipients, StmF, StrF, SubFilter, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>EncryptionPublicKey contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -46179,18 +45789,6 @@
 				<message>Entry EFF with type Name in EncryptionPublicKey has incorrect value %1 instead of Identity, DefaultCryptFilter, DefEmbeddedFile</message>
 				<arguments>
 					<argument>EFFNameValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AEncryptionPublicKey">
-			<id specification="ISO_32000_1_7" clause="EncryptionPublicKey-EncryptMetadata" testNumber="8"/>
-			<description>Entry EncryptMetadata in EncryptionPublicKey shall have type Boolean</description>
-			<test>containsEncryptMetadata == false || EncryptMetadataHasTypeBoolean == true</test>
-			<error>
-				<message>Entry EncryptMetadata in EncryptionPublicKey has type %1 instead of type Boolean</message>
-				<arguments>
-					<argument>EncryptMetadataType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -47503,12 +47101,12 @@
 		</rule>
 		<rule object="AFieldBtnCheckbox">
 			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox" testNumber="1"/>
-			<description>FieldBtnCheckbox shall not contain entries except AA, DA, DS, DV, FT, Ff, Kids, Opt, Parent, Q, RV, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnCheckbox shall not contain entries except AA, DV, FT, Ff, Kids, Opt, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnCheckbox contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -47521,40 +47119,6 @@
 				<message>Entry AA in FieldBtnCheckbox has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnCheckbox shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnCheckbox has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnCheckbox is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnCheckbox is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-DS" testNumber="8"/>
-			<description>Entry DS in FieldBtnCheckbox shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in FieldBtnCheckbox has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -47674,52 +47238,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnCheckbox shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnCheckbox has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnCheckbox shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnCheckbox has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-RV" testNumber="8"/>
-			<description>Entry RV in FieldBtnCheckbox shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in FieldBtnCheckbox has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
-			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in FieldBtnCheckbox shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in FieldBtnCheckbox is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnCheckbox">
 			<id specification="ISO_32000_1_7" clause="FieldBtnCheckbox-T" testNumber="8"/>
 			<description>Entry T in FieldBtnCheckbox shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -47769,12 +47287,12 @@
 		</rule>
 		<rule object="AFieldBtnPush">
 			<id specification="ISO_32000_1_7" clause="FieldBtnPush" testNumber="1"/>
-			<description>FieldBtnPush shall not contain entries except AA, DA, DS, DV, FT, Ff, Kids, Parent, Q, RV, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnPush shall not contain entries except AA, DV, FT, Ff, Kids, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnPush contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -47787,40 +47305,6 @@
 				<message>Entry AA in FieldBtnPush has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnPush shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnPush has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnPush is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnPush is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-DS" testNumber="8"/>
-			<description>Entry DS in FieldBtnPush shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in FieldBtnPush has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -47928,52 +47412,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnPush shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnPush has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnPush shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnPush has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-RV" testNumber="8"/>
-			<description>Entry RV in FieldBtnPush shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in FieldBtnPush has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
-			<id specification="ISO_32000_1_7" clause="FieldBtnPush-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in FieldBtnPush shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in FieldBtnPush is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnPush">
 			<id specification="ISO_32000_1_7" clause="FieldBtnPush-T" testNumber="8"/>
 			<description>Entry T in FieldBtnPush shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -48023,12 +47461,12 @@
 		</rule>
 		<rule object="AFieldBtnRadio">
 			<id specification="ISO_32000_1_7" clause="FieldBtnRadio" testNumber="1"/>
-			<description>FieldBtnRadio shall not contain entries except AA, DA, DS, DV, FT, Ff, Kids, Opt, Parent, Q, RV, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldBtnRadio shall not contain entries except AA, DV, FT, Ff, Kids, Opt, Parent, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldBtnRadio contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48041,40 +47479,6 @@
 				<message>Entry AA in FieldBtnRadio has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-DA" testNumber="8"/>
-			<description>Entry DA in FieldBtnRadio shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldBtnRadio has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-DA" testNumber="7"/>
-			<description>Entry DA in FieldBtnRadio is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldBtnRadio is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-DS" testNumber="8"/>
-			<description>Entry DS in FieldBtnRadio shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in FieldBtnRadio has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48194,52 +47598,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-Q" testNumber="8"/>
-			<description>Entry Q in FieldBtnRadio shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldBtnRadio has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldBtnRadio shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldBtnRadio has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-RV" testNumber="8"/>
-			<description>Entry RV in FieldBtnRadio shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in FieldBtnRadio has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
-			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in FieldBtnRadio shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in FieldBtnRadio is direct</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldBtnRadio">
 			<id specification="ISO_32000_1_7" clause="FieldBtnRadio-T" testNumber="8"/>
 			<description>Entry T in FieldBtnRadio shall have type StringText</description>
 			<test>containsT == false || THasTypeStringText == true</test>
@@ -48289,12 +47647,12 @@
 		</rule>
 		<rule object="AFieldChoice">
 			<id specification="ISO_32000_1_7" clause="FieldChoice" testNumber="1"/>
-			<description>FieldChoice shall not contain entries except AA, DA, DS, DV, FT, Ff, I, Kids, Opt, Parent, Q, RV, T, TI, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldChoice shall not contain entries except AA, DV, FT, Ff, I, Kids, Opt, Parent, T, TI, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldChoice contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'I' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Opt' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TI' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48307,40 +47665,6 @@
 				<message>Entry AA in FieldChoice has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-DA" testNumber="8"/>
-			<description>Entry DA in FieldChoice shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldChoice has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-DA" testNumber="7"/>
-			<description>Entry DA in FieldChoice is required</description>
-			<test>containsDA == true</test>
-			<error>
-				<message>Entry DA in FieldChoice is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-DS" testNumber="8"/>
-			<description>Entry DS in FieldChoice shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in FieldChoice has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48478,52 +47802,6 @@
 				<arguments>
 					<argument>ParentType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-Q" testNumber="8"/>
-			<description>Entry Q in FieldChoice shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldChoice has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldChoice shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldChoice has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-RV" testNumber="8"/>
-			<description>Entry RV in FieldChoice shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in FieldChoice has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldChoice">
-			<id specification="ISO_32000_1_7" clause="FieldChoice-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in FieldChoice shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in FieldChoice is direct</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -48715,12 +47993,12 @@
 		</rule>
 		<rule object="AFieldSig">
 			<id specification="ISO_32000_1_7" clause="FieldSig" testNumber="1"/>
-			<description>FieldSig shall not contain entries except AA, DA, DS, DV, FT, Ff, Kids, Lock, Parent, Q, RV, SV, T, TM, TU, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<description>FieldSig shall not contain entries except AA, DV, FT, Ff, Kids, Lock, Parent, SV, T, TM, TU, V and 2nd/3rd class names</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>FieldSig contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DA' &amp;&amp; elem != 'DS' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'Q' &amp;&amp; elem != 'RV' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'AA' &amp;&amp; elem != 'DV' &amp;&amp; elem != 'FT' &amp;&amp; elem != 'Ff' &amp;&amp; elem != 'Kids' &amp;&amp; elem != 'Lock' &amp;&amp; elem != 'Parent' &amp;&amp; elem != 'SV' &amp;&amp; elem != 'T' &amp;&amp; elem != 'TM' &amp;&amp; elem != 'TU' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48733,30 +48011,6 @@
 				<message>Entry AA in FieldSig has type %1 instead of type Dictionary</message>
 				<arguments>
 					<argument>AAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-DA" testNumber="8"/>
-			<description>Entry DA in FieldSig shall have type StringByte</description>
-			<test>containsDA == false || DAHasTypeStringByte == true</test>
-			<error>
-				<message>Entry DA in FieldSig has type %1 instead of type StringByte</message>
-				<arguments>
-					<argument>DAType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-DS" testNumber="8"/>
-			<description>Entry DS in FieldSig shall have type StringText</description>
-			<test>containsDS == false || DSHasTypeStringText == true</test>
-			<error>
-				<message>Entry DS in FieldSig has type %1 instead of type StringText</message>
-				<arguments>
-					<argument>DSType</argument>
 				</arguments>
 			</error>
 			<references/>
@@ -48892,52 +48146,6 @@
 				<arguments>
 					<argument>ParentType</argument>
 				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-Q" testNumber="8"/>
-			<description>Entry Q in FieldSig shall have type Integer</description>
-			<test>containsQ == false || QHasTypeInteger == true</test>
-			<error>
-				<message>Entry Q in FieldSig has type %1 instead of type Integer</message>
-				<arguments>
-					<argument>QType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-Q-Integer" testNumber="6"/>
-			<description>Entry Q with type Integer in FieldSig shall have one of values: 0, 1, 2</description>
-			<test>QHasTypeInteger != true || QIntegerValue == 0 || QIntegerValue == 1 || QIntegerValue == 2</test>
-			<error>
-				<message>Entry Q with type Integer in FieldSig has incorrect value %1 instead of 0, 1, 2</message>
-				<arguments>
-					<argument>QIntegerValue</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-RV" testNumber="8"/>
-			<description>Entry RV in FieldSig shall have one of types: Stream, StringText</description>
-			<test>containsRV == false || RVHasTypeStream == true || RVHasTypeStringText == true</test>
-			<error>
-				<message>Entry RV in FieldSig has type %1 instead of one of types: Stream, StringText</message>
-				<arguments>
-					<argument>RVType</argument>
-				</arguments>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldSig">
-			<id specification="ISO_32000_1_7" clause="FieldSig-RV-Stream" testNumber="10"/>
-			<description>Entry RV with type Stream in FieldSig shall be indirect</description>
-			<test>RVHasTypeStream != true || isRVIndirect == true</test>
-			<error>
-				<message>Entry RV with type Stream in FieldSig is direct</message>
-				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -51569,10 +50777,10 @@
 		</rule>
 		<rule object="AFontDescriptorCIDType0">
 			<id specification="ISO_32000_1_7" clause="FontDescriptorCIDType0-FontFamily" testNumber="8"/>
-			<description>Entry FontFamily in FontDescriptorCIDType0 shall have type String</description>
-			<test>containsFontFamily == false || FontFamilyHasTypeString == true</test>
+			<description>Entry FontFamily in FontDescriptorCIDType0 shall have type StringByte</description>
+			<test>containsFontFamily == false || FontFamilyHasTypeStringByte == true</test>
 			<error>
-				<message>Entry FontFamily in FontDescriptorCIDType0 has type %1 instead of type String</message>
+				<message>Entry FontFamily in FontDescriptorCIDType0 has type %1 instead of type StringByte</message>
 				<arguments>
 					<argument>FontFamilyType</argument>
 				</arguments>
@@ -52073,10 +51281,10 @@
 		</rule>
 		<rule object="AFontDescriptorCIDType2">
 			<id specification="ISO_32000_1_7" clause="FontDescriptorCIDType2-FontFamily" testNumber="8"/>
-			<description>Entry FontFamily in FontDescriptorCIDType2 shall have type String</description>
-			<test>containsFontFamily == false || FontFamilyHasTypeString == true</test>
+			<description>Entry FontFamily in FontDescriptorCIDType2 shall have type StringByte</description>
+			<test>containsFontFamily == false || FontFamilyHasTypeStringByte == true</test>
 			<error>
-				<message>Entry FontFamily in FontDescriptorCIDType2 has type %1 instead of type String</message>
+				<message>Entry FontFamily in FontDescriptorCIDType2 has type %1 instead of type StringByte</message>
 				<arguments>
 					<argument>FontFamilyType</argument>
 				</arguments>
@@ -69206,10 +68414,10 @@
 		</rule>
 		<rule object="AOptContentLanguage">
 			<id specification="ISO_32000_1_7" clause="OptContentLanguage-Lang" testNumber="8"/>
-			<description>Entry Lang in OptContentLanguage shall have type String</description>
-			<test>containsLang == false || LangHasTypeString == true</test>
+			<description>Entry Lang in OptContentLanguage shall have type StringText</description>
+			<test>containsLang == false || LangHasTypeStringText == true</test>
 			<error>
-				<message>Entry Lang in OptContentLanguage has type %1 instead of type String</message>
+				<message>Entry Lang in OptContentLanguage has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>LangType</argument>
 				</arguments>
@@ -87559,10 +86767,10 @@
 		</rule>
 		<rule object="AWebCaptureImageSet">
 			<id specification="ISO_32000_1_7" clause="WebCaptureImageSet-CT" testNumber="8"/>
-			<description>Entry CT in WebCaptureImageSet shall have type String</description>
-			<test>containsCT == false || CTHasTypeString == true</test>
+			<description>Entry CT in WebCaptureImageSet shall have type StringAscii</description>
+			<test>containsCT == false || CTHasTypeStringAscii == true</test>
 			<error>
-				<message>Entry CT in WebCaptureImageSet has type %1 instead of type String</message>
+				<message>Entry CT in WebCaptureImageSet has type %1 instead of type StringAscii</message>
 				<arguments>
 					<argument>CTType</argument>
 				</arguments>
@@ -87571,10 +86779,10 @@
 		</rule>
 		<rule object="AWebCaptureImageSet">
 			<id specification="ISO_32000_1_7" clause="WebCaptureImageSet-ID" testNumber="8"/>
-			<description>Entry ID in WebCaptureImageSet shall have type String</description>
-			<test>containsID == false || entryIDHasTypeString == true</test>
+			<description>Entry ID in WebCaptureImageSet shall have type StringByte</description>
+			<test>containsID == false || entryIDHasTypeStringByte == true</test>
 			<error>
-				<message>Entry ID in WebCaptureImageSet has type %1 instead of type String</message>
+				<message>Entry ID in WebCaptureImageSet has type %1 instead of type StringByte</message>
 				<arguments>
 					<argument>entryIDType</argument>
 				</arguments>

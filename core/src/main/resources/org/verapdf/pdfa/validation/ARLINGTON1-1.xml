@@ -3641,23 +3641,23 @@
 		<rule object="AEncryptionPublicKey">
 			<id specification="PDF_1_1" clause="EncryptionPublicKey" testNumber="1"/>
 			<description>EncryptionPublicKey shall not contain entries except Filter, V and 2nd/3rd class names</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).length == 0</test>
 			<error>
 				<message>EncryptionPublicKey contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'EncryptMetadata' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem != 'CF' &amp;&amp; elem != 'EFF' &amp;&amp; elem != 'Filter' &amp;&amp; elem != 'KDFSalt' &amp;&amp; elem != 'Length' &amp;&amp; elem != 'P' &amp;&amp; elem != 'Recipients' &amp;&amp; elem != 'StmF' &amp;&amp; elem != 'StrF' &amp;&amp; elem != 'SubFilter' &amp;&amp; elem != 'V' &amp;&amp; /^(XX|(?=.{4}).{0,4}[_:])/.test(elem) == false).toString()</argument>
 				</arguments>
 			</error>
 			<references/>
 		</rule>
 		<rule object="AEncryptionPublicKey">
 			<id specification="PDF_1_1" clause="EncryptionPublicKey" testNumber="22"/>
-			<description>EncryptionPublicKey shall not contain entries CF, EFF, EncryptMetadata, KDFSalt, Length, P, Recipients, StmF, StrF, SubFilter in PDF 1.1. These entries appear in later pdf versions</description>
-			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'EncryptMetadata' || elem == 'KDFSalt' || elem == 'Length' || elem == 'P' || elem == 'Recipients' || elem == 'StmF' || elem == 'StrF' || elem == 'SubFilter').length == 0</test>
+			<description>EncryptionPublicKey shall not contain entries CF, EFF, KDFSalt, Length, P, Recipients, StmF, StrF, SubFilter in PDF 1.1. These entries appear in later pdf versions</description>
+			<test>keysString == '' || keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'KDFSalt' || elem == 'Length' || elem == 'P' || elem == 'Recipients' || elem == 'StmF' || elem == 'StrF' || elem == 'SubFilter').length == 0</test>
 			<error>
 				<message>EncryptionPublicKey contains entry(ies) %1</message>
 				<arguments>
-					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'EncryptMetadata' || elem == 'KDFSalt' || elem == 'Length' || elem == 'P' || elem == 'Recipients' || elem == 'StmF' || elem == 'StrF' || elem == 'SubFilter').toString()</argument>
+					<argument>keysString.split('&amp;').filter(elem =&gt; elem == 'CF' || elem == 'EFF' || elem == 'KDFSalt' || elem == 'Length' || elem == 'P' || elem == 'Recipients' || elem == 'StmF' || elem == 'StrF' || elem == 'SubFilter').toString()</argument>
 				</arguments>
 			</error>
 			<references/>
