@@ -1041,6 +1041,12 @@ public class ParseRDF implements XMPError, XMPConst
 		XMPNode newChild = new XMPNode(
 			childName, value, childOptions, xmlNode.getPrefix());
 		newChild.setAlias(isAlias);
+		if (isArrayItem  &&  xmpParent.getOptions().isArray())
+		{
+			// An array item has no name of its own. It gets the common one before it is added, otherwise
+			// addChild() compares its element name with all items the array already has.
+			newChild.setName(ARRAY_ITEM_NAME);
+		}
 		
 		// Add the new child to the XMP parent node, a value node first.
 		if (!isValueNode)
@@ -1062,13 +1068,9 @@ public class ParseRDF implements XMPError, XMPConst
 			xmpParent.setHasValueChild(true);
 		}
 		
-		if (isArrayItem)
+		if (isArrayItem  &&  !xmpParent.getOptions().isArray())
 		{
-			if (!xmpParent.getOptions().isArray()) 
-			{
-				throw new XMPException("Misplaced rdf:li element", BADRDF);
-			}	
-			newChild.setName(ARRAY_ITEM_NAME);
+			throw new XMPException("Misplaced rdf:li element", BADRDF);
 		}
 		
 		return newChild;
