@@ -65760,13 +65760,23 @@
 		</rule>
 		<rule object="AMac">
 			<id specification="ISO_32000_2_0" clause="Mac-Subtype" testNumber="8"/>
-			<description>Entry Subtype in Mac shall have type Integer</description>
-			<test>containsSubtype == false || SubtypeHasTypeInteger == true</test>
+			<description>Entry Subtype in Mac shall have one of types: Integer, String</description>
+			<test>containsSubtype == false || SubtypeHasTypeInteger == true || SubtypeHasTypeString == true</test>
 			<error>
-				<message>Entry Subtype in Mac has type %1 instead of type Integer</message>
+				<message>Entry Subtype in Mac has type %1 instead of one of types: Integer, String</message>
 				<arguments>
 					<argument>SubtypeType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AMac">
+			<id specification="ISO_32000_2_0" clause="Mac-Subtype-String" testNumber="21"/>
+			<description>Entry Subtype in Mac should not have deprecated type String</description>
+			<test>SubtypeHasTypeString != true</test>
+			<error>
+				<message>Entry Subtype with type String in Mac is present</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>

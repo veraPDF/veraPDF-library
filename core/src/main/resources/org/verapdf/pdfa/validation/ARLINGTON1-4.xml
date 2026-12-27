@@ -33072,10 +33072,10 @@
 		</rule>
 		<rule object="AMac">
 			<id specification="PDF_1_4" clause="Mac-Subtype" testNumber="8"/>
-			<description>Entry Subtype in Mac shall have type Integer</description>
-			<test>containsSubtype == false || SubtypeHasTypeInteger == true</test>
+			<description>Entry Subtype in Mac shall have type String</description>
+			<test>containsSubtype == false || SubtypeHasTypeString == true</test>
 			<error>
-				<message>Entry Subtype in Mac has type %1 instead of type Integer</message>
+				<message>Entry Subtype in Mac has type %1 instead of type String</message>
 				<arguments>
 					<argument>SubtypeType</argument>
 				</arguments>
