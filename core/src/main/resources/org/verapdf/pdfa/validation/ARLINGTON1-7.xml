@@ -16142,6 +16142,16 @@
 			<references/>
 		</rule>
 		<rule object="AAnnotPopup">
+			<id specification="ISO_32000_1_7" clause="AnnotPopup-Parent-Dictionary" testNumber="10"/>
+			<description>Entry Parent with type Dictionary in AnnotPopup shall be indirect</description>
+			<test>ParentHasTypeDictionary != true || isParentIndirect == true</test>
+			<error>
+				<message>Entry Parent with type Dictionary in AnnotPopup is direct</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AAnnotPopup">
 			<id specification="ISO_32000_1_7" clause="AnnotPopup-Rect" testNumber="8"/>
 			<description>Entry Rect in AnnotPopup shall have type Rectangle</description>
 			<test>containsRect == false || RectHasTypeRectangle == true</test>
