@@ -7010,10 +7010,10 @@
 		</rule>
 		<rule object="AAnnotTrapNetwork">
 			<id specification="PDF_1_3" clause="AnnotTrapNetwork-Contents" testNumber="8"/>
-			<description>Entry Contents in AnnotTrapNetwork shall have type String</description>
-			<test>containsContents == false || ContentsHasTypeString == true</test>
+			<description>Entry Contents in AnnotTrapNetwork shall have type StringText</description>
+			<test>containsContents == false || ContentsHasTypeStringText == true</test>
 			<error>
-				<message>Entry Contents in AnnotTrapNetwork has type %1 instead of type String</message>
+				<message>Entry Contents in AnnotTrapNetwork has type %1 instead of type StringText</message>
 				<arguments>
 					<argument>ContentsType</argument>
 				</arguments>
@@ -7066,10 +7066,10 @@
 		</rule>
 		<rule object="AAnnotTrapNetwork">
 			<id specification="PDF_1_3" clause="AnnotTrapNetwork-M" testNumber="8"/>
-			<description>Entry M in AnnotTrapNetwork shall have one of types: Date, String</description>
-			<test>containsM == false || MHasTypeDate == true || MHasTypeString == true</test>
+			<description>Entry M in AnnotTrapNetwork shall have one of types: Date, StringText</description>
+			<test>containsM == false || MHasTypeDate == true || MHasTypeStringText == true</test>
 			<error>
-				<message>Entry M in AnnotTrapNetwork has type %1 instead of one of types: Date, String</message>
+				<message>Entry M in AnnotTrapNetwork has type %1 instead of one of types: Date, StringText</message>
 				<arguments>
 					<argument>MType</argument>
 				</arguments>
