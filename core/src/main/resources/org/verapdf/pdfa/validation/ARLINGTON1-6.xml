@@ -48343,10 +48343,10 @@
 		</rule>
 		<rule object="ANumberFormat">
 			<id specification="PDF_1_6" clause="NumberFormat-D-Integer" testNumber="14"/>
-			<description>Entry D with type Integer in NumberFormat shall satisfy possible value predicate: fn:Eval(@D &gt; 0)</description>
-			<test>DHasTypeInteger != true || DIntegerValue &gt; 0</test>
+			<description>Entry D with type Integer in NumberFormat shall satisfy possible value predicate: fn:Eval((@D &gt; 0) &amp;&amp; (((@F == D) &amp;&amp; (@D mod 10) == 0) || (@F != D)))</description>
+			<test>DHasTypeInteger != true || (DIntegerValue &gt; 0) &amp;&amp; (((FNameValue == "D") &amp;&amp; (DIntegerValue % 10) == 0) || (FNameValue != "D"))</test>
 			<error>
-				<message>Entry D with type Integer in NumberFormat does not satisfy possible value predicate: fn:Eval(@D &gt; 0)</message>
+				<message>Entry D with type Integer in NumberFormat does not satisfy possible value predicate: fn:Eval((@D &gt; 0) &amp;&amp; (((@F == D) &amp;&amp; (@D mod 10) == 0) || (@F != D)))</message>
 				<arguments/>
 			</error>
 			<references/>
