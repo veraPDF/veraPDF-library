@@ -46861,6 +46861,16 @@
 			<references/>
 		</rule>
 		<rule object="ADevExtensions">
+			<id specification="ISO_32000_2_0" clause="DevExtensions-URL" testNumber="7"/>
+			<description>Entry URL in DevExtensions is required</description>
+			<test>containsURL == true</test>
+			<error>
+				<message>Entry URL in DevExtensions is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ADevExtensions">
 			<id specification="ISO_32000_2_0" clause="DevExtensions-URL-String" testNumber="10"/>
 			<description>Entry URL with type String in DevExtensions shall be direct</description>
 			<test>URLHasTypeString != true || isURLIndirect == false</test>
