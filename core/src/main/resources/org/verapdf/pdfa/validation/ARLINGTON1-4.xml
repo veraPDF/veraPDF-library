@@ -13603,10 +13603,10 @@
 		</rule>
 		<rule object="AArrayOfCIDGlyphMetricsW2Entry">
 			<id specification="PDF_1_4" clause="ArrayOfCIDGlyphMetricsW2Entry" testNumber="8"/>
-			<description>Entry in ArrayOfCIDGlyphMetricsW2 shall have one of types: Array, Integer, Number</description>
-			<test>HasTypeArray == true || HasTypeInteger == true || HasTypeNumber == true</test>
+			<description>Entry in ArrayOfCIDGlyphMetricsW2 shall have one of types: Array, Number</description>
+			<test>HasTypeArray == true || HasTypeNumber == true</test>
 			<error>
-				<message>Entry %keyName% in ArrayOfCIDGlyphMetricsW2 has type %1 instead of one of types: Array, Integer, Number</message>
+				<message>Entry %keyName% in ArrayOfCIDGlyphMetricsW2 has type %1 instead of one of types: Array, Number</message>
 				<arguments>
 					<argument>Type</argument>
 					<argument name="keyName">keyName</argument>
@@ -13628,10 +13628,10 @@
 		</rule>
 		<rule object="AArrayOfCIDGlyphMetricsWEntry">
 			<id specification="PDF_1_4" clause="ArrayOfCIDGlyphMetricsWEntry" testNumber="8"/>
-			<description>Entry in ArrayOfCIDGlyphMetricsW shall have one of types: Array, Integer, Number</description>
-			<test>HasTypeArray == true || HasTypeInteger == true || HasTypeNumber == true</test>
+			<description>Entry in ArrayOfCIDGlyphMetricsW shall have one of types: Array, Number</description>
+			<test>HasTypeArray == true || HasTypeNumber == true</test>
 			<error>
-				<message>Entry %keyName% in ArrayOfCIDGlyphMetricsW has type %1 instead of one of types: Array, Integer, Number</message>
+				<message>Entry %keyName% in ArrayOfCIDGlyphMetricsW has type %1 instead of one of types: Array, Number</message>
 				<arguments>
 					<argument>Type</argument>
 					<argument name="keyName">keyName</argument>
@@ -18416,10 +18416,10 @@
 		</rule>
 		<rule object="AData">
 			<id specification="PDF_1_4" clause="Data-Private" testNumber="8"/>
-			<description>Entry Private in Data shall have one of types: Array, Boolean, Dictionary, Integer, Name, Number, Stream, String</description>
-			<test>containsPrivate == false || PrivateHasTypeArray == true || PrivateHasTypeBoolean == true || PrivateHasTypeDictionary == true || PrivateHasTypeInteger == true || PrivateHasTypeName == true || PrivateHasTypeNumber == true || PrivateHasTypeStream == true || PrivateHasTypeString == true</test>
+			<description>Entry Private in Data shall have one of types: Array, Boolean, Dictionary, Name, Number, Stream, String</description>
+			<test>containsPrivate == false || PrivateHasTypeArray == true || PrivateHasTypeBoolean == true || PrivateHasTypeDictionary == true || PrivateHasTypeName == true || PrivateHasTypeNumber == true || PrivateHasTypeStream == true || PrivateHasTypeString == true</test>
 			<error>
-				<message>Entry Private in Data has type %1 instead of one of types: Array, Boolean, Dictionary, Integer, Name, Number, Stream, String</message>
+				<message>Entry Private in Data has type %1 instead of one of types: Array, Boolean, Dictionary, Name, Number, Stream, String</message>
 				<arguments>
 					<argument>PrivateType</argument>
 				</arguments>
@@ -18438,10 +18438,10 @@
 		</rule>
 		<rule object="ADataEntry">
 			<id specification="PDF_1_4" clause="DataEntry" testNumber="8"/>
-			<description>Entry in Data shall have one of types: Array, Boolean, Dictionary, Integer, Name, Number, Stream, String</description>
-			<test>HasTypeArray == true || HasTypeBoolean == true || HasTypeDictionary == true || HasTypeInteger == true || HasTypeName == true || HasTypeNumber == true || HasTypeStream == true || HasTypeString == true</test>
+			<description>Entry in Data shall have one of types: Array, Boolean, Dictionary, Name, Number, Stream, String</description>
+			<test>HasTypeArray == true || HasTypeBoolean == true || HasTypeDictionary == true || HasTypeName == true || HasTypeNumber == true || HasTypeStream == true || HasTypeString == true</test>
 			<error>
-				<message>Entry %keyName% in Data has type %1 instead of one of types: Array, Boolean, Dictionary, Integer, Name, Number, Stream, String</message>
+				<message>Entry %keyName% in Data has type %1 instead of one of types: Array, Boolean, Dictionary, Name, Number, Stream, String</message>
 				<arguments>
 					<argument>Type</argument>
 					<argument name="keyName">keyName</argument>
