@@ -7286,6 +7286,16 @@
 			<references/>
 		</rule>
 		<rule object="AActionRendition">
+			<id specification="ISO_32000_1_7" clause="ActionRendition-JS" testNumber="11"/>
+			<description>Entry JS in ActionRendition is required, when fn:Not(fn:IsPresent(OP))</description>
+			<test>containsJS == true || (containsOP == true)</test>
+			<error>
+				<message>Entry JS in ActionRendition is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AActionRendition">
 			<id specification="ISO_32000_1_7" clause="ActionRendition-JS-Stream" testNumber="10"/>
 			<description>Entry JS with type Stream in ActionRendition shall be indirect</description>
 			<test>JSHasTypeStream != true || isJSIndirect == true</test>
@@ -7326,6 +7336,16 @@
 				<arguments>
 					<argument>OPType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AActionRendition">
+			<id specification="ISO_32000_1_7" clause="ActionRendition-OP" testNumber="11"/>
+			<description>Entry OP in ActionRendition is required, when fn:Not(fn:IsPresent(JS))</description>
+			<test>containsOP == true || (containsJS == true)</test>
+			<error>
+				<message>Entry OP in ActionRendition is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -17452,6 +17472,16 @@
 				<arguments>
 					<argument>DAType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AAnnotRedact">
+			<id specification="ISO_32000_1_7" clause="AnnotRedact-DA" testNumber="11"/>
+			<description>Entry DA in AnnotRedact is required, when fn:IsPresent(OverlayText)</description>
+			<test>containsDA == true || (containsOverlayText != true)</test>
+			<error>
+				<message>Entry DA in AnnotRedact is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -64527,6 +64557,16 @@
 				<arguments>
 					<argument>FType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AMediaScreenParametersMHBE">
+			<id specification="ISO_32000_1_7" clause="MediaScreenParametersMHBE-F" testNumber="11"/>
+			<description>Entry F in MediaScreenParametersMHBE is required, when @W == 0</description>
+			<test>WHasTypeInteger == false || (containsF == true || (WIntegerValue != 0))</test>
+			<error>
+				<message>Entry F in MediaScreenParametersMHBE is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
