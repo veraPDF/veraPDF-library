@@ -78741,6 +78741,16 @@
 			<references/>
 		</rule>
 		<rule object="ARequirementsEncryption">
+			<id specification="ISO_32000_2_0" clause="RequirementsEncryption-Encrypt" testNumber="11"/>
+			<description>Entry Encrypt in RequirementsEncryption is required, when @S == Encryption</description>
+			<test>containsEncrypt == true || (SNameValue != "Encryption")</test>
+			<error>
+				<message>Entry Encrypt in RequirementsEncryption is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ARequirementsEncryption">
 			<id specification="ISO_32000_2_0" clause="RequirementsEncryption-Penalty" testNumber="8"/>
 			<description>Entry Penalty in RequirementsEncryption shall have type Integer</description>
 			<test>containsPenalty == false || PenaltyHasTypeInteger == true</test>
