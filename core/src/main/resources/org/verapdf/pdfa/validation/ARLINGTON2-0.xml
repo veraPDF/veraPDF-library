@@ -51156,16 +51156,6 @@
 			<references/>
 		</rule>
 		<rule object="AFieldMDPTransformParameters">
-			<id specification="ISO_32000_2_0" clause="FieldMDPTransformParameters-V" testNumber="7"/>
-			<description>Entry V in FieldMDPTransformParameters is required</description>
-			<test>containsV == true</test>
-			<error>
-				<message>Entry V in FieldMDPTransformParameters is missing</message>
-				<arguments/>
-			</error>
-			<references/>
-		</rule>
-		<rule object="AFieldMDPTransformParameters">
 			<id specification="ISO_32000_2_0" clause="FieldMDPTransformParameters-V-Name" testNumber="6"/>
 			<description>Entry V with type Name in FieldMDPTransformParameters shall have value 1.2</description>
 			<test>VHasTypeName != true || VNameValue == "1.2"</test>
