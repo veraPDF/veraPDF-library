@@ -46595,6 +46595,16 @@
 			<references/>
 		</rule>
 		<rule object="AMediaPlayerInfo">
+			<id specification="PDF_1_6" clause="MediaPlayerInfo-PID" testNumber="7"/>
+			<description>Entry PID in MediaPlayerInfo is required</description>
+			<test>containsPID == true</test>
+			<error>
+				<message>Entry PID in MediaPlayerInfo is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AMediaPlayerInfo">
 			<id specification="PDF_1_6" clause="MediaPlayerInfo-Type" testNumber="8"/>
 			<description>Entry Type in MediaPlayerInfo shall have type Name</description>
 			<test>containsType == false || TypeHasTypeName == true</test>
@@ -48903,6 +48913,16 @@
 			<references/>
 		</rule>
 		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_6" clause="OPIVersion13Dict-CropRect" testNumber="7"/>
+			<description>Entry CropRect in OPIVersion13Dict is required</description>
+			<test>containsCropRect == true</test>
+			<error>
+				<message>Entry CropRect in OPIVersion13Dict is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
 			<id specification="PDF_1_6" clause="OPIVersion13Dict-F" testNumber="8"/>
 			<description>Entry F in OPIVersion13Dict shall have one of types: Dictionary, String</description>
 			<test>containsF == false || FHasTypeDictionary == true || FHasTypeString == true</test>
@@ -48995,6 +49015,16 @@
 			<references/>
 		</rule>
 		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_6" clause="OPIVersion13Dict-Position" testNumber="7"/>
+			<description>Entry Position in OPIVersion13Dict is required</description>
+			<test>containsPosition == true</test>
+			<error>
+				<message>Entry Position in OPIVersion13Dict is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
 			<id specification="PDF_1_6" clause="OPIVersion13Dict-Resolution" testNumber="8"/>
 			<description>Entry Resolution in OPIVersion13Dict shall have type Array</description>
 			<test>containsResolution == false || ResolutionHasTypeArray == true</test>
@@ -49015,6 +49045,16 @@
 				<arguments>
 					<argument>SizeType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_6" clause="OPIVersion13Dict-Size" testNumber="7"/>
+			<description>Entry Size in OPIVersion13Dict is required</description>
+			<test>containsSize == true</test>
+			<error>
+				<message>Entry Size in OPIVersion13Dict is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -50441,6 +50481,16 @@
 			<references/>
 		</rule>
 		<rule object="AOptContentPageElement">
+			<id specification="PDF_1_6" clause="OptContentPageElement-Subtype" testNumber="7"/>
+			<description>Entry Subtype in OptContentPageElement is required</description>
+			<test>containsSubtype == true</test>
+			<error>
+				<message>Entry Subtype in OptContentPageElement is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOptContentPageElement">
 			<id specification="PDF_1_6" clause="OptContentPageElement-Subtype-Name" testNumber="6"/>
 			<description>Entry Subtype with type Name in OptContentPageElement shall have one of values: HF, FG, BG, L</description>
 			<test>SubtypeHasTypeName != true || SubtypeNameValue == "HF" || SubtypeNameValue == "FG" || SubtypeNameValue == "BG" || SubtypeNameValue == "L"</test>
@@ -50781,6 +50831,16 @@
 			<references/>
 		</rule>
 		<rule object="AOptContentUser">
+			<id specification="PDF_1_6" clause="OptContentUser-Name" testNumber="7"/>
+			<description>Entry Name in OptContentUser is required</description>
+			<test>containsName == true</test>
+			<error>
+				<message>Entry Name in OptContentUser is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOptContentUser">
 			<id specification="PDF_1_6" clause="OptContentUser-Type" testNumber="8"/>
 			<description>Entry Type in OptContentUser shall have type Name</description>
 			<test>containsType == false || TypeHasTypeName == true</test>
@@ -50835,6 +50895,16 @@
 				<arguments>
 					<argument>ViewStateType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOptContentView">
+			<id specification="PDF_1_6" clause="OptContentView-ViewState" testNumber="7"/>
+			<description>Entry ViewState in OptContentView is required</description>
+			<test>containsViewState == true</test>
+			<error>
+				<message>Entry ViewState in OptContentView is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -55285,6 +55355,16 @@
 			<references/>
 		</rule>
 		<rule object="AShadingType4">
+			<id specification="PDF_1_6" clause="ShadingType4-Decode" testNumber="7"/>
+			<description>Entry Decode in ShadingType4 is required</description>
+			<test>containsDecode == true</test>
+			<error>
+				<message>Entry Decode in ShadingType4 is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AShadingType4">
 			<id specification="PDF_1_6" clause="ShadingType4-DecodeParms-Dictionary" testNumber="17"/>
 			<description>Entry DecodeParms with type Dictionary in ShadingType4 shall be one of objects FilterLZWDecode, FilterFlateDecode, FilterCrypt</description>
 			<test>DecodeParmsHasTypeDictionary != true || DecodeParms_size == 1</test>
@@ -55717,6 +55797,16 @@
 				<arguments>
 					<argument>DecodeType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AShadingType5">
+			<id specification="PDF_1_6" clause="ShadingType5-Decode" testNumber="7"/>
+			<description>Entry Decode in ShadingType5 is required</description>
+			<test>containsDecode == true</test>
+			<error>
+				<message>Entry Decode in ShadingType5 is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -56211,6 +56301,16 @@
 			<references/>
 		</rule>
 		<rule object="AShadingType6">
+			<id specification="PDF_1_6" clause="ShadingType6-Decode" testNumber="7"/>
+			<description>Entry Decode in ShadingType6 is required</description>
+			<test>containsDecode == true</test>
+			<error>
+				<message>Entry Decode in ShadingType6 is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AShadingType6">
 			<id specification="PDF_1_6" clause="ShadingType6-DecodeParms-Dictionary" testNumber="17"/>
 			<description>Entry DecodeParms with type Dictionary in ShadingType6 shall be one of objects FilterLZWDecode, FilterFlateDecode, FilterCrypt</description>
 			<test>DecodeParmsHasTypeDictionary != true || DecodeParms_size == 1</test>
@@ -56665,6 +56765,16 @@
 				<arguments>
 					<argument>DecodeType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AShadingType7">
+			<id specification="PDF_1_6" clause="ShadingType7-Decode" testNumber="7"/>
+			<description>Entry Decode in ShadingType7 is required</description>
+			<test>containsDecode == true</test>
+			<error>
+				<message>Entry Decode in ShadingType7 is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>

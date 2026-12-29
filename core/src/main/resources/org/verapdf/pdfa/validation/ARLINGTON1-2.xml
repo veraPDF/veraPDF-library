@@ -20864,6 +20864,16 @@
 			<references/>
 		</rule>
 		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_2" clause="OPIVersion13Dict-CropRect" testNumber="7"/>
+			<description>Entry CropRect in OPIVersion13Dict is required</description>
+			<test>containsCropRect == true</test>
+			<error>
+				<message>Entry CropRect in OPIVersion13Dict is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
 			<id specification="PDF_1_2" clause="OPIVersion13Dict-F" testNumber="8"/>
 			<description>Entry F in OPIVersion13Dict shall have one of types: Dictionary, String</description>
 			<test>containsF == false || FHasTypeDictionary == true || FHasTypeString == true</test>
@@ -20956,6 +20966,16 @@
 			<references/>
 		</rule>
 		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_2" clause="OPIVersion13Dict-Position" testNumber="7"/>
+			<description>Entry Position in OPIVersion13Dict is required</description>
+			<test>containsPosition == true</test>
+			<error>
+				<message>Entry Position in OPIVersion13Dict is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
 			<id specification="PDF_1_2" clause="OPIVersion13Dict-Resolution" testNumber="8"/>
 			<description>Entry Resolution in OPIVersion13Dict shall have type Array</description>
 			<test>containsResolution == false || ResolutionHasTypeArray == true</test>
@@ -20976,6 +20996,16 @@
 				<arguments>
 					<argument>SizeType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="AOPIVersion13Dict">
+			<id specification="PDF_1_2" clause="OPIVersion13Dict-Size" testNumber="7"/>
+			<description>Entry Size in OPIVersion13Dict is required</description>
+			<test>containsSize == true</test>
+			<error>
+				<message>Entry Size in OPIVersion13Dict is missing</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
