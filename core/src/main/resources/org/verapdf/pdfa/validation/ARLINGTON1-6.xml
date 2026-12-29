@@ -57128,10 +57128,10 @@
 		</rule>
 		<rule object="ASigFieldSeedValue">
 			<id specification="PDF_1_6" clause="SigFieldSeedValue-V-Integer" testNumber="6"/>
-			<description>Entry V with type Integer in SigFieldSeedValue shall have one of values: 0, 1, 2, 3</description>
-			<test>VHasTypeInteger != true || VIntegerValue == 0 || VIntegerValue == 1 || VIntegerValue == 2 || VIntegerValue == 3</test>
+			<description>Entry V with type Integer in SigFieldSeedValue shall have one of values: 1, 2, 3</description>
+			<test>VHasTypeInteger != true || VIntegerValue == 1 || VIntegerValue == 2 || VIntegerValue == 3</test>
 			<error>
-				<message>Entry V with type Integer in SigFieldSeedValue has incorrect value %1 instead of 0, 1, 2, 3</message>
+				<message>Entry V with type Integer in SigFieldSeedValue has incorrect value %1 instead of 1, 2, 3</message>
 				<arguments>
 					<argument>VIntegerValue</argument>
 				</arguments>
