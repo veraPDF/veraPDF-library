@@ -65083,6 +65083,16 @@
 			<references/>
 		</rule>
 		<rule object="ALegalAttestation">
+			<id specification="ISO_32000_2_0" clause="LegalAttestation-ExternalOPIdicts" testNumber="5"/>
+			<description>Entry ExternalOPIdicts in LegalAttestation is deprecated since PDF 2.0</description>
+			<test>containsExternalOPIdicts == false</test>
+			<error>
+				<message>Entry ExternalOPIdicts in LegalAttestation is present</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ALegalAttestation">
 			<id specification="ISO_32000_2_0" clause="LegalAttestation-ExternalOPIdicts-Integer" testNumber="9"/>
 			<description>Entry ExternalOPIdicts with type Integer in LegalAttestation shall satisfy special case: fn:Eval(@ExternalOPIdicts &gt;= 0)</description>
 			<test>ExternalOPIdictsHasTypeInteger != true || (ExternalOPIdictsIntegerValue &gt;= 0)</test>
@@ -65237,6 +65247,16 @@
 			<references/>
 		</rule>
 		<rule object="ALegalAttestation">
+			<id specification="ISO_32000_2_0" clause="LegalAttestation-MovieActions" testNumber="5"/>
+			<description>Entry MovieActions in LegalAttestation is deprecated since PDF 2.0</description>
+			<test>containsMovieActions == false</test>
+			<error>
+				<message>Entry MovieActions in LegalAttestation is present</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ALegalAttestation">
 			<id specification="ISO_32000_2_0" clause="LegalAttestation-MovieActions-Integer" testNumber="9"/>
 			<description>Entry MovieActions with type Integer in LegalAttestation shall satisfy special case: fn:Eval(@MovieActions &gt;= 0)</description>
 			<test>MovieActionsHasTypeInteger != true || (MovieActionsIntegerValue &gt;= 0)</test>
@@ -65289,6 +65309,16 @@
 				<arguments>
 					<argument>SoundActionsType</argument>
 				</arguments>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ALegalAttestation">
+			<id specification="ISO_32000_2_0" clause="LegalAttestation-SoundActions" testNumber="5"/>
+			<description>Entry SoundActions in LegalAttestation is deprecated since PDF 2.0</description>
+			<test>containsSoundActions == false</test>
+			<error>
+				<message>Entry SoundActions in LegalAttestation is present</message>
+				<arguments/>
 			</error>
 			<references/>
 		</rule>
@@ -82577,6 +82607,16 @@
 			<references/>
 		</rule>
 		<rule object="ASeparation">
+			<id specification="ISO_32000_2_0" clause="Separation-ColorSpace" testNumber="5"/>
+			<description>Entry ColorSpace in Separation is deprecated since PDF 2.0</description>
+			<test>containsColorSpace == false</test>
+			<error>
+				<message>Entry ColorSpace in Separation is present</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ASeparation">
 			<id specification="ISO_32000_2_0" clause="Separation-DeviceColorant" testNumber="8"/>
 			<description>Entry DeviceColorant in Separation shall have one of types: Name, String</description>
 			<test>containsDeviceColorant == false || DeviceColorantHasTypeName == true || DeviceColorantHasTypeString == true</test>
@@ -82599,6 +82639,16 @@
 			<references/>
 		</rule>
 		<rule object="ASeparation">
+			<id specification="ISO_32000_2_0" clause="Separation-DeviceColorant" testNumber="5"/>
+			<description>Entry DeviceColorant in Separation is deprecated since PDF 2.0</description>
+			<test>containsDeviceColorant == false</test>
+			<error>
+				<message>Entry DeviceColorant in Separation is present</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ASeparation">
 			<id specification="ISO_32000_2_0" clause="Separation-Pages" testNumber="8"/>
 			<description>Entry Pages in Separation shall have type Array</description>
 			<test>containsPages == false || PagesHasTypeArray == true</test>
@@ -82616,6 +82666,16 @@
 			<test>containsPages == true</test>
 			<error>
 				<message>Entry Pages in Separation is missing</message>
+				<arguments/>
+			</error>
+			<references/>
+		</rule>
+		<rule object="ASeparation">
+			<id specification="ISO_32000_2_0" clause="Separation-Pages" testNumber="5"/>
+			<description>Entry Pages in Separation is deprecated since PDF 2.0</description>
+			<test>containsPages == false</test>
+			<error>
+				<message>Entry Pages in Separation is present</message>
 				<arguments/>
 			</error>
 			<references/>
