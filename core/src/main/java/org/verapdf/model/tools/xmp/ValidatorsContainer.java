@@ -40,10 +40,7 @@ public class ValidatorsContainer {
      * Creates new validators container and initialize all array types and simple types
      */
     ValidatorsContainer() {
-        this.arrayValidators = new HashMap<>();
-        for (ArrayTypeValidator.ArrayTypeEnum entr : ArrayTypeValidator.ArrayTypeEnum.values()) {
-            this.arrayValidators.put(entr.getType(), ArrayTypeValidator.fromValues(entr, this));
-        }
+        this.arrayValidators = createArrayValidators();
         this.validators = new HashMap<>();
         this.validators.put(XMPConstants.DATE, new DateTypeValidator());
         this.validators.put(XMPConstants.LANG_ALT, new LangAltValidator());
@@ -56,12 +53,21 @@ public class ValidatorsContainer {
     }
 
     /**
-     * Creates new copy of validators container
+     * Creates new copy of validators container. The array validators look up the type of the items in their
+     * container, so the copy needs its own ones to know the types registered in it later.
      * @param validatorsContainer to copy
      */
     ValidatorsContainer(ValidatorsContainer validatorsContainer) {
         this.validators = new HashMap<>(validatorsContainer.validators);
-        this.arrayValidators = new HashMap<>(validatorsContainer.arrayValidators);
+        this.arrayValidators = createArrayValidators();
+    }
+
+    private Map<String, ArrayTypeValidator> createArrayValidators() {
+        Map<String, ArrayTypeValidator> result = new HashMap<>();
+        for (ArrayTypeValidator.ArrayTypeEnum entr : ArrayTypeValidator.ArrayTypeEnum.values()) {
+            result.put(entr.getType(), ArrayTypeValidator.fromValues(entr, this));
+        }
+        return result;
     }
 
     boolean registerSimpleValidator(String typeName, Pattern pattern) {
