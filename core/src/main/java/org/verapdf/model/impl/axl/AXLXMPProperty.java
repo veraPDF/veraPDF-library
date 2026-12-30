@@ -57,8 +57,12 @@ public class AXLXMPProperty extends AXLXMPObject implements XMPProperty {
         this.contextDependent = Boolean.TRUE;
     }
 
+    /**
+     * The name of the property is no ID: every XMP package of a document can have a property with the same name, and
+     * an object with an ID is validated only once.
+     */
     @Override
-    public String getID() {
+    public String getExtraContext() {
         return this.xmpNode.getNamespaceURI() + " - " + this.xmpNode.getPrefix() + ":" + this.xmpNode.getName();
     }
 
